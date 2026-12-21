@@ -1,0 +1,3466 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https: http://127.0.0.1:*; base-uri 'none'; form-action 'none'; object-src 'none'"
+  />
+  <title>Redaktionstakt</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9IiM1MDM0YmIiLz48cGF0aCBkPSJNMTUgNDRWMzBtMTEgMTRWMTVtMTEgMjlWMjVtMTEgMTl2LTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjE4IiByPSI2IiBmaWxsPSIjZmZjNDdkIi8+PC9zdmc+Cg=="
+  />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #faf9f7;
+      --paper: #fff;
+      --ink: #221f31;
+      --sub: #676273;
+      --line: #e4e0e9;
+      --side: #f1eef7;
+      --a: #5436b6;
+      --tint: #e5defa;
+      --mint: #d4f4e8;
+      --ok: #086049;
+      --peach: #ffead8;
+      --warm: #8b400d;
+      --warn: #ad243f;
+      --shadow: 0 6px 25px #34296508;
+      --ring: #1971ec;
+      font:
+        16px/1.48 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+    :root[data-tone="dark"] {
+      color-scheme: dark;
+      --bg: #14131a;
+      --paper: #201f28;
+      --ink: #faf6ff;
+      --sub: #c0bbcb;
+      --line: #434051;
+      --side: #1c1926;
+      --a: #c0adff;
+      --tint: #3a2f59;
+      --mint: #163e37;
+      --ok: #84f2cc;
+      --peach: #472d24;
+      --warm: #ffbe8e;
+      --warn: #ff9baa;
+      --ring: #69caff;
+    }
+    :root[data-tone="contrast"] {
+      --bg: #fff;
+      --side: #fff;
+      --line: #24232c;
+      --sub: #101010;
+      --ink: #000;
+      --a: #260078;
+      --ring: #c10c00;
+    }
+    @media (prefers-contrast: more) {
+      :root {
+        --line: var(--ink);
+        --sub: var(--ink);
+      }
+    }
+    * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-wrap: anywhere;
+    }
+    button,
+    input,
+    textarea,
+    select,
+    a,
+    summary {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+    button,
+    a,
+    summary {
+      cursor: pointer;
+    }
+    button,
+    .btn {
+      font-size: 0.92rem;
+      font-weight: 570;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+      transition: 0.16s;
+      text-decoration: none;
+    }
+    button:hover,
+    .btn:hover {
+      border-color: var(--a);
+      color: var(--a);
+      background: var(--tint);
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    :focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+    }
+    .primary {
+      color: var(--paper);
+      background: var(--a);
+      border-color: transparent;
+    }
+    .ghost {
+      border-color: transparent;
+      background: transparent;
+    }
+    .danger {
+      color: var(--warn);
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 46px;
+      font-weight: 400;
+    }
+    input[type="checkbox"] {
+      width: 21px;
+      min-height: 21px;
+      accent-color: var(--a);
+      margin: 0;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      display: block;
+    }
+    label {
+      display: block;
+      color: var(--sub);
+      font-weight: 550;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    label :is(input, textarea, select) {
+      margin-top: 5px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    small,
+    .muted,
+    time {
+      color: var(--sub);
+      font-size: 0.86rem;
+    }
+    p {
+      margin: 0.5em 0 1em;
+    }
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin: 0.5em 0;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      font-weight: 740;
+    }
+    h2 {
+      font-size: 1.42rem;
+    }
+    h3 {
+      font-size: 1.1rem;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 20px 0;
+    }
+    .row,
+    .spread,
+    .stack,
+    .chip,
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .spread {
+      justify-content: space-between;
+    }
+    .stack {
+      align-items: stretch;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 14px;
+    }
+    .grow {
+      flex: 1 1 160px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 235px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--side);
+      padding: 30px 16px 18px;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+    }
+    .brand {
+      font-size: 1.17rem;
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      margin: 0 6px 16px;
+      flex-wrap: nowrap;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+    }
+    nav button,
+    .nav {
+      width: 100%;
+      justify-content: flex-start;
+      border: 0;
+      background: transparent;
+      gap: 12px;
+      margin: 2px 0;
+      min-height: 46px;
+    }
+    nav button.on,
+    .on {
+      background: var(--tint);
+      color: var(--a);
+      font-weight: 680;
+    }
+    nav b {
+      margin-left: auto;
+      font-size: 0.82rem;
+    }
+    nav small,
+    .eyebrow {
+      display: block;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin: 12px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 4px;
+      display: inline-block;
+      background: var(--c);
+      flex-shrink: 0;
+    }
+    main {
+      margin-left: 235px;
+      padding: 28px clamp(22px, 4vw, 74px) 90px;
+    }
+    #page {
+      max-width: 1280px;
+      margin: auto;
+    }
+    #top {
+      display: none;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+    }
+    .chip {
+      display: inline-flex;
+      font-size: 0.78rem;
+      border-radius: 9px;
+      padding: 4px 9px;
+      gap: 6px;
+      line-height: 1.5;
+      font-weight: 580;
+      background: var(--side);
+    }
+    .green {
+      background: var(--mint);
+      color: var(--ok);
+    }
+    .gold {
+      background: var(--peach);
+      color: var(--warm);
+    }
+    .purple {
+      background: var(--tint);
+      color: var(--a);
+    }
+    .banner {
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      padding: 24px 28px;
+      background: var(--tint);
+      isolation: isolate;
+      margin: 16px 0 24px;
+    }
+    .banner > svg {
+      position: absolute;
+      height: 100%;
+      width: 48%;
+      right: 0;
+      top: 0;
+      z-index: -1;
+    }
+    .banner > div {
+      max-width: 57%;
+    }
+    .banner h2 {
+      font-size: 1.7rem;
+      margin: 8px 0;
+    }
+    .banner .eyebrow {
+      margin: 0;
+      color: var(--a);
+    }
+    .item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 16px;
+      margin: 9px 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .item .copy {
+      margin: 5px 0 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      color: var(--sub);
+      font-size: 0.92rem;
+    }
+    .thumb {
+      width: 74px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+    }
+    .thumb svg {
+      width: 32px;
+      height: 32px;
+    }
+    .item h3 {
+      margin: 6px 0 0;
+    }
+    .item .meta {
+      flex: 1 1 240px;
+    }
+    .item .row {
+      gap: 7px;
+    }
+    .item time {
+      font-weight: 620;
+    }
+    .listhead {
+      margin: 24px 0 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .day {
+      min-height: 130px;
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 5px;
+      border: 1px solid var(--line);
+    }
+    .day.other {
+      background: var(--side);
+    }
+    .day.today {
+      border: 2px solid var(--a);
+    }
+    .day > button {
+      display: flex;
+      width: 100%;
+      padding: 5px;
+      flex-direction: column;
+      gap: 3px;
+      border: 0;
+    }
+    button.entry {
+      font-size: 0.8rem;
+      margin: 5px 0;
+      align-items: start;
+      text-align: left;
+      background: var(--side);
+      border-left: 4px solid var(--c);
+      border-radius: 7px;
+    }
+    .week .day {
+      min-height: 340px;
+    }
+    .week .entry {
+      padding: 10px 6px;
+    }
+    .tiles {
+      display: grid;
+      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+    }
+    dialog {
+      width: min(720px, 96%);
+      max-height: 94dvh;
+      padding: 0 22px 22px;
+      background: var(--bg);
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 90px #130d2d42;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: #16112b66;
+      backdrop-filter: blur(5px);
+    }
+    dialog header {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 2;
+      padding: 10px 0;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    dialog[open] {
+      animation: appear 0.18s ease-out;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    @keyframes appear {
+      from {
+        transform: translateY(12px);
+        opacity: 0.2;
+      }
+    }
+    .preserve {
+      white-space: pre-wrap;
+    }
+    details {
+      margin: 16px 0;
+    }
+    summary {
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 0;
+    }
+    .media {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: 10px;
+    }
+    .media img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 14px;
+    }
+    .media figure {
+      margin: 0;
+    }
+    #toast {
+      display: none;
+      position: fixed;
+      inset: auto 12px 24px;
+      margin: auto;
+      max-width: 520px;
+      z-index: 9;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    #err {
+      position: sticky;
+      top: 68px;
+      z-index: 2;
+      padding: 10px;
+      background: var(--peach);
+      color: var(--warm);
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    #err:empty {
+      display: none;
+    }
+    .big {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--a);
+      margin-top: 10px;
+    }
+    @media (max-width: 980px) {
+      #rail {
+        display: none;
+      }
+      main {
+        margin: 0;
+        padding: 16px 24px 70px;
+      }
+      #top {
+        display: flex;
+        padding: 10px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--side);
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      #top .brand {
+        margin: 0;
+      }
+      #top img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+    @media (max-width: 720px) {
+      main {
+        padding: 8px 14px 60px;
+      }
+      .card {
+        padding: 15px;
+      }
+      .item {
+        gap: 11px;
+        padding: 13px;
+      }
+      .item .meta {
+        flex-basis: 65%;
+      }
+      .thumb {
+        width: 54px;
+        height: 58px;
+      }
+      .item .act {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .banner {
+        padding: 20px;
+      }
+      .banner > div {
+        max-width: 100%;
+      }
+      .banner > svg {
+        width: 100%;
+        height: 90px;
+        position: relative;
+        display: block;
+        margin: 4px 0 -20px 20px;
+      }
+      .banner h2 {
+        font-size: 1.34rem;
+      }
+      .split {
+        grid-template-columns: 100%;
+      }
+      dialog {
+        padding: 0 14px 16px;
+      }
+      #top {
+        padding: 8px 12px;
+      }
+      .grid.week {
+        display: block;
+      }
+      .week .day {
+        min-height: 0;
+        margin: 6px 0;
+      }
+      .week .day > button {
+        flex-direction: row;
+        gap: 8px;
+        justify-content: start;
+        padding: 9px;
+      }
+      .grid:not(.week) {
+        gap: 2px;
+      }
+      .grid:not(.week) .day {
+        border-radius: 7px;
+        min-height: 58px;
+        padding: 0;
+      }
+      .grid:not(.week) .entry {
+        display: none;
+      }
+      .grid:not(.week) .day > button {
+        font-size: 0.82rem;
+        min-height: 54px;
+      }
+      .grid:not(.week) .dot {
+        width: 7px;
+        height: 7px;
+      }
+    }
+    @media (max-height: 480px) {
+      dialog {
+        max-height: 100dvh;
+        border-radius: 10px;
+      }
+      dialog header,
+      #top {
+        position: static;
+      }
+      #err {
+        top: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    @media print {
+      #rail,
+      #top,
+      dialog,
+      button,
+      .noPrint,
+      #toast,
+      input,
+      select {
+        display: none !important;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+      }
+      .card,
+      .item {
+        break-inside: avoid;
+      }
+      body {
+        color: black;
+        background: white;
+      }
+    }
+    .sample {
+      padding: 7px 12px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+    }
+    select {
+      appearance: none;
+      padding-right: 32px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--sub) 50%),
+        linear-gradient(135deg, var(--sub) 50%, transparent 50%);
+      background-size: 6px 6px;
+      background-repeat: no-repeat;
+      background-position:
+        right 19px center,
+        right 13px center;
+    }
+    #toast {
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .banner {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .banner > svg {
+        margin: 8px -20px -20px auto;
+        width: 95%;
+        height: 100px;
+      }
+      .sample {
+        font-size: 0.8rem;
+        gap: 3px;
+      }
+      .sample button {
+        min-height: 44px;
+        padding: 4px 8px;
+      }
+      dialog header button {
+        font-size: 0;
+        gap: 0;
+        padding: 10px;
+      }
+      dialog header h2 {
+        font-size: 1.16rem;
+      }
+    }
+    @media (max-width: 370px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+      #content > .spread > .row button {
+        padding: 6px 8px;
+      }
+    }
+  </style>
+  <body>
+    <aside id="rail"></aside>
+    <div id="top" class="spread"></div>
+    <main>
+      <div id="page">
+        <h1>Redaktionstakt</h1>
+        Lokaler Speicher wird geöffnet …
+      </div>
+    </main>
+    <dialog id="modal" aria-labelledby="heading"></dialog>
+    <div id="toast" role="status"></div>
+    <script>
+      "use strict";
+
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)],
+        page = $("#page"),
+        modal = $("#modal");
+      const esc = (t) =>
+          String(t ?? "").replace(/[<>"'&]/g, (c) => `&#${c.charCodeAt(0)};`),
+        uid = () => crypto.randomUUID(),
+        iso = () => new Date().toISOString(),
+        clone = structuredClone;
+      const check = (condition, msg = "Datei ungültig oder unvollständig.") => {
+        if (!condition) throw Error(msg);
+      };
+      const paths = {
+        queue: "M3 5h18M3 12h18M3 19h12",
+        idea: "M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 21h4",
+        cal: "M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M7 14h2m4 0h3m-9 3h2",
+        review: "M5 4h14v17H5ZM8 12l3 3 5-6",
+        chart: "M3 21h18M6 17v-6m6 6V3m6 14V8",
+        plus: "M12 4v16M4 12h16",
+        settings: "M3 7h6m4 0h8M3 17h10m4 0h4M9 5h4v4H9Zm4 10h4v4h-4Z",
+        edit: "M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4",
+        close: "M6 6l12 12M6 18L18 6",
+        next: "M9 6l6 6-6 6",
+        prev: "M15 6l-6 6 6 6",
+        git: "M12 2a10 10 0 0 0-3 19.5v-2.7c-3 .7-3-1.6-4.1-2.3m10.1 5v-4.1c0-1-.3-1.5-.8-1.8 5-.6 5.5-6 3.3-7.9.4-1 .2-2-.1-2.5l-3 1a11 11 0 0 0-4.8 0l-3-1c-.3.5-.5 1.5-.1 2.5-2.2 1.9-1.7 7.3 3.3 7.9-.5.3-.8.8-.8 1.8v4.1M15 21.5A10 10 0 0 0 12 2",
+        file: "M4 4h16v16H4Zm4 5h8m-8 4h6m-6 4h3",
+        send: "M2 9l20-7-7 20-4-9zM11 13L22 2",
+      };
+      const icon = (k) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+      const btn = (a, t, id = "", cls = "", ic = "") =>
+        `<button type="button" class="${cls}" aria-label="${esc(t)}" data-a="${a}" data-id="${esc(id)}">${ic ? icon(ic) : ""}${esc(t)}</button>`;
+      const opt = (x, label, v) =>
+        `<option value="${esc(x)}" ${x === v ? "selected" : ""}>${esc(label)}</option>`;
+      const field = (key, label, value = "", type = "text", extra = "") =>
+        `<label>${esc(label)}<input id="${key}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+      const area = (key, label, value = "") =>
+        `<label>${esc(label)}<textarea id="${key}" maxlength="20000">${esc(value)}</textarea></label>`;
+      const val = (k) => $("#" + k).value.trim(),
+        encode = (s) => new TextEncoder().encode(s);
+      let timer;
+      function notice(msg) {
+        let n = $("#toast");
+        n.innerText = msg;
+        n.style.display = "block";
+        clearTimeout(timer);
+        timer = setTimeout(() => (n.style.display = "none"), 5000);
+      }
+      function fail(e) {
+        let text =
+          e.name === "QuotaExceededError"
+            ? "Speicher voll. Sicherung exportieren und Platz schaffen."
+            : e.message || "Aktion fehlgeschlagen";
+        if (modal.open) {
+          $("#err").innerText = text;
+          $("#err").scrollIntoView({ block: "nearest" });
+        } else notice(text);
+      }
+      function show(title, html, close = "close") {
+        $("#toast").style.display = "none";
+        editingRev = rev;
+        modal.innerHTML = `<header class="spread"><h2 id="heading" class="grow">${esc(title)}</h2>${btn(close, "Schließen", "", "ghost", "close")}</header><div id="err" role="alert"></div>${html}`;
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+        modal.querySelector("button").focus({ preventScroll: true });
+      }
+      function download(name, data, type = "application/json") {
+        let a = document.createElement("a");
+        a.download = name;
+        a.href = URL.createObjectURL(new Blob([data], { type }));
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      }
+      const json = (name, o) =>
+        download(name + ".json", JSON.stringify(o, null, 2));
+      const hash = async (o) =>
+        [
+          ...new Uint8Array(
+            await crypto.subtle.digest("SHA-256", encode(JSON.stringify(o))),
+          ),
+        ]
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      const palette = [
+        "#8162df",
+        "#e58445",
+        "#1b9a91",
+        "#ca5183",
+        "#3582cc",
+        "#699b39",
+      ];
+      const init = () => ({
+        zone: "Europe/Berlin",
+        channels: ["Mastodon", "Fotokanal", "Newsletter"].map((name, i) => ({
+          id: uid(),
+          name,
+          limit: [500, 2200, 8000][i],
+          kind: i ? "manual" : "mastodon",
+          slots: ["09:00", "16:00"],
+          days: [1, 2, 3, 4, 5],
+        })),
+        ideas: [],
+        posts: [],
+        metrics: [],
+      });
+      let S,
+        rev = 0,
+        mode = "studio",
+        db,
+        tab = "queue",
+        filter = "",
+        search = "",
+        state = "",
+        view = "week",
+        cursor = "",
+        today = "",
+        form = null,
+        editingRev = 0,
+        controller = null,
+        auth = null,
+        pendingAuth = null,
+        busy = false,
+        local = false;
+      const channel = (id) => S.channels.find((c) => c.id === id),
+        post = (id) => S.posts.find((p) => p.id === id),
+        color = (id) =>
+          palette[S.channels.findIndex((c) => c.id === id) % palette.length];
+      const dot = (id) => `<i class="dot" style="--c:${color(id)}"></i>`;
+      const labels = {
+        draft: "Entwurf",
+        review: "In Prüfung",
+        changes: "Änderung nötig",
+        ok: "Freigegeben",
+        pending: "Übertragung prüfen",
+        scheduled: "Beim Dienst geplant",
+        published: "Veröffentlicht",
+        held: "Extern prüfen",
+      };
+      const tabs = {
+        queue: "Warteschlange",
+        cal: "Kalender",
+        idea: "Ideenfach",
+        review: "Freigaben",
+        chart: "Auswertung",
+        settings: "Einstellungen",
+      };
+      const locked = (p) =>
+        ["pending", "scheduled", "published", "held"].includes(p.state);
+      const approved = (p) => p.state === "ok" && p.approved === p.v;
+      const due = (p) => approved(p) && p.at && p.at <= iso();
+      const formats = new Map();
+      function wall(t, zone = S.zone) {
+        if (!formats.has(zone))
+          formats.set(
+            zone,
+            new Intl.DateTimeFormat("sv-SE", {
+              timeZone: zone,
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+              hour: "2-digit",
+              minute: "2-digit",
+              hourCycle: "h23",
+            }),
+          );
+        return formats.get(zone).format(new Date(t)).replace(" ", "T");
+      }
+      const day = (t) => wall(t).slice(0, 10),
+        add = (d, n) =>
+          new Date(Date.parse(d + "T12:00Z") + n * 86400000)
+            .toISOString()
+            .slice(0, 10),
+        wd = (d) => new Date(d + "T12:00Z").getUTCDay();
+      const dateName = (
+        d,
+        opts = { weekday: "short", day: "numeric", month: "short" },
+      ) =>
+        new Date(d + "T12:00Z").toLocaleDateString("de-DE", {
+          ...opts,
+          timeZone: "UTC",
+        });
+      const stamp = (t) =>
+        t
+          ? dateName(day(t), {
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+            }) +
+            " · " +
+            wall(t).slice(11)
+          : "Ohne Termin";
+      function utc(str) {
+        if (!str) return "";
+        let base = Date.parse(str + "Z");
+        check(
+          Number.isFinite(base) &&
+            +str.slice(0, 4) >= 1900 &&
+            +str.slice(0, 4) <= 2100,
+          "Datum zwischen 1900 und 2100 wählen.",
+        );
+        let times = new Set();
+        for (let n of [-1, 0, 1]) {
+          let sample = base + n * 86400000,
+            t = base - (Date.parse(wall(sample) + "Z") - sample);
+          if (wall(t) === str) times.add(t);
+        }
+        check(
+          times.size === 1,
+          "Diese Ortszeit fehlt oder ist doppelt. Bitte eine andere Uhrzeit wählen.",
+        );
+        return new Date([...times][0]).toISOString();
+      }
+      function conflict(c, t, id = "", list = S.posts) {
+        return (
+          t &&
+          list.some(
+            (p) =>
+              p.c === c && p.id !== id && p.at === t && p.state !== "published",
+          )
+        );
+      }
+      function nextSlot(c, id = "", list = S.posts, start = day(Date.now())) {
+        for (let n = 0; n < 370; n++) {
+          let d = add(start, n);
+          if (c.days.includes(wd(d)))
+            for (let time of c.slots) {
+              let at;
+              try {
+                at = utc(d + "T" + time);
+              } catch {
+                continue;
+              }
+              if (at > iso() && !conflict(c.id, at, id, list)) return at;
+            }
+        }
+        throw Error("Kein freier Platz im nächsten Jahr.");
+      }
+      const log = (p, t) => p.log.push({ at: iso(), msg: t });
+      const snapshot = (p) => ({
+        title: p.title,
+        text: p.text,
+        topic: p.topic,
+        tags: p.tags,
+        campaign: p.campaign,
+        c: p.c,
+        at: p.at,
+        media: p.media,
+      });
+      function validate(p) {
+        check(p.title.trim() && p.text.trim(), "Titel und Text ergänzen.");
+        check(
+          [...p.text].length <= channel(p.c).limit,
+          "Kanalgrenze überschritten.",
+        );
+        check(
+          p.media.every((m) => m.alt.trim() && m.alt.length <= 1500),
+          "Alternativtexte ergänzen (max. 1.500 Zeichen).",
+        );
+      }
+      function revise(p, data) {
+        if (JSON.stringify(snapshot(p)) === JSON.stringify(data)) return;
+        check(!locked(p), "Übergebene Version ist gesperrt.");
+        p.versions.push({ v: p.v, ...snapshot(p) });
+        p.versions = p.versions.slice(-8);
+        Object.assign(p, data, {
+          v: p.v + 1,
+          state: "draft",
+          approved: 0,
+          ticket: "",
+        });
+        log(p, `Version ${p.v} · neue Freigabe erforderlich`);
+      }
+      function createPost(data, group = uid()) {
+        let p = {
+          ...data,
+          id: uid(),
+          v: 1,
+          state: "draft",
+          approved: 0,
+          log: [],
+          versions: [],
+          ticket: "",
+          group,
+          receipt: null,
+        };
+        log(p, "Entwurf angelegt");
+        return p;
+      }
+      const prefix = "redaktionstakt.1.";
+      async function storage() {
+        try {
+          db = await new Promise((ok, no) => {
+            const req = indexedDB.open(prefix + "store", 1);
+            req.onupgradeneeded = () => req.result.createObjectStore("records");
+            req.onsuccess = () => ok(req.result);
+            req.onerror = () => no(req.error);
+          });
+          await record("probe", () => 1);
+        } catch {
+          db = null;
+          try {
+            localStorage.setItem(prefix + "probe", "1");
+            local = true;
+          } catch {}
+        }
+      }
+      const memory = new Map();
+      function record(key, change) {
+        if (!db) {
+          let run = () => {
+            let old = local
+              ? JSON.parse(localStorage.getItem(prefix + key))
+              : clone(memory.get(key));
+            if (!change) return old;
+            let next = change(old);
+            if (local) localStorage.setItem(prefix + key, JSON.stringify(next));
+            else memory.set(key, clone(next));
+            return next;
+          };
+          return change && navigator.locks
+            ? navigator.locks.request(prefix + key, run)
+            : Promise.resolve().then(run);
+        }
+        return new Promise((ok, no) => {
+          let tx = db.transaction("records", change ? "readwrite" : "readonly"),
+            store = tx.objectStore("records"),
+            req = store.get(key),
+            out;
+          tx.oncomplete = () => ok(out);
+          tx.onabort = () => no(tx.error || Error("Speichern fehlgeschlagen"));
+          req.onsuccess = () => {
+            try {
+              out = req.result;
+              if (change) {
+                out = change(out);
+                store.put(out, key);
+                if (out?.rev) store.put(out.rev, key + "-revision");
+              }
+            } catch (e) {
+              tx.abort();
+              no(e);
+            }
+          };
+        });
+      }
+      async function load() {
+        let r = await record(mode);
+        if (!r)
+          r = await record(
+            mode,
+            (prev) =>
+              prev || {
+                rev: 1,
+                data: mode === "sample" ? example() : init(),
+                back: [],
+              },
+          );
+        rev = r.rev;
+        S = r.data;
+        cursor = today = day(Date.now());
+        filter = state = search = "";
+        render();
+        await drafts();
+      }
+      async function save(fn, expected = rev) {
+        let r = await record(mode, (old) => {
+          check(
+            old.rev === expected,
+            "Anderer Stand im Speicher. Fenster schließen und aktuellen Stand prüfen.",
+          );
+          let data = clone(old.data);
+          fn(data);
+          return {
+            rev: old.rev + 1,
+            data,
+            back: [{ at: iso(), data: old.data }, ...old.back].slice(0, 3),
+          };
+        });
+        rev = r.rev;
+        S = r.data;
+        render();
+      }
+      async function sync() {
+        if (!S || busy) return;
+        let previousMode = mode;
+        if (db && (await record(previousMode + "-revision")) === rev) return;
+        let r = await record(previousMode);
+        if (!busy && mode === previousMode && r && r.rev > rev) {
+          S = r.data;
+          rev = r.rev;
+          if (!channel(filter)) filter = "";
+          render();
+          if (modal.open)
+            fail(
+              Error(
+                "Ein anderer Tab hat gespeichert. Eingaben bleiben sichtbar. Vor dem Fortfahren neu öffnen.",
+              ),
+            );
+          else notice("Änderungen aus anderem Tab übernommen.");
+        }
+      }
+      function example() {
+        let data = init(),
+          base = wall(Date.now(), data.zone).slice(0, 10);
+        let examples = [
+          [
+            "Erster Frost",
+            "Wer heute früh unterwegs war, kennt dieses Geräusch. Bei jedem Schritt knistert eine hauchdünne Schicht Eis unter den Schuhen.",
+            0,
+            "ok",
+            -1,
+          ],
+          [
+            "Die längste Nacht",
+            "Komm mit auf unseren Streifzug zwischen Dämmerung und Mondaufgang. Welche Farben findest du noch, wenn die Sonne verschwindet?",
+            1,
+            "review",
+            0,
+          ],
+          [
+            "Wege am Wasser",
+            "Drei stille Uferwege für die freien Tage. Die erste Runde beginnt direkt am alten Bootssteg.",
+            2,
+            "ok",
+            1,
+          ],
+          [
+            "Notizen aus dem Wald",
+            "Warum sind die Kronen der Tannen unten breiter? Die Antwort steckt im Licht.",
+            0,
+            "changes",
+            2,
+          ],
+          [
+            "Über den Wolken",
+            "Unser Wochenbild kommt vom höchsten Punkt der Tour. Unter uns liegt ein ganzes Meer aus Nebel.",
+            1,
+            "draft",
+            3,
+          ],
+          [
+            "Das blaue Licht",
+            "Kurz vor Sonnenaufgang färben sich die Schneefelder blau. Heute zeigen wir euch, wie ihr den Moment festhaltet.",
+            0,
+            "ok",
+            4,
+          ],
+        ];
+        examples.forEach(([title, text, i, status, n], j) => {
+          let a = document.createElement("canvas");
+          a.width = 540;
+          a.height = 400;
+          let g = a.getContext("2d");
+          g.fillStyle = [
+            "#ffc395",
+            "#b8a6ef",
+            "#ffddb6",
+            "#a3e4de",
+            "#b4c7fc",
+            "#fdbaae",
+          ][j];
+          g.fillRect(0, 0, 540, 400);
+          g.fillStyle = "#fffae4";
+          g.beginPath();
+          g.arc(j % 2 ? 175 : 340, 125, 68, 0, 7);
+          g.fill();
+          for (let k = 0; k < 3; k++) {
+            g.fillStyle = (
+              j % 2
+                ? ["#9674c4", "#554090", "#2a2052"]
+                : ["#bb6862", "#643c68", "#292049"]
+            )[k];
+            g.beginPath();
+            g.moveTo(0, 400);
+            for (let x = 0; x <= 540; x++)
+              g.lineTo(
+                x,
+                170 +
+                  k * 78 +
+                  Math.sin(x / 90 + k * 3 + j) * 57 +
+                  Math.sin(x / 28 + k) * 18,
+              );
+            g.lineTo(540, 400);
+            g.fill();
+          }
+          let p = createPost({
+            title,
+            text,
+            c: data.channels[i].id,
+            topic: "Natur",
+            tags: "draußen, winter",
+            campaign: "Winterwege",
+            at: add(base, n) + "T09:00:00.000Z",
+            media: [
+              {
+                alt: "Hügel im Licht der tief stehenden Sonne",
+                data: a.toDataURL(),
+                name: "Winter.png",
+              },
+            ],
+          });
+          p.state = status;
+          if (status === "ok") p.approved = 1;
+          log(p, labels[status]);
+          data.posts.push(p);
+        });
+        data.ideas.push({
+          id: uid(),
+          title: "Was bleibt vom Schnee?",
+          topic: "Natur",
+          text: "Spuren fotografieren und die Leserschaft raten lassen.",
+          tags: "winter, spuren",
+          campaign: "Winterwege",
+        });
+        return data;
+      }
+
+      const brand =
+        '<div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9IiM1MDM0YmIiLz48cGF0aCBkPSJNMTUgNDRWMzBtMTEgMTRWMTVtMTEgMjlWMjVtMTEgMTl2LTgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjE4IiByPSI2IiBmaWxsPSIjZmZjNDdkIi8+PC9zdmc+Cg==">Redaktionstakt</div>';
+      const art = `<svg aria-hidden="true" viewBox="0 0 480 210" preserveAspectRatio="xMaxYMax meet"><circle cx="335" cy="106" r="77" fill="#ffb365"/><path d="M75 210Q205 26 340 142T500 55V210" fill="#ab95f0"/><path d="M0 210Q124 202 220 145T480 124V210" fill="#795ad1"/><path d="M120 210C300 192 357 87 480 80V210Z" fill="#49369f"/><path d="M207 210C310 170 389 145 480 170V210Z" fill="#302368"/><g fill="none" stroke="#fff4e5" stroke-width="2"><path d="M98 206Q197 94 347 157T489 110"/><path d="M233 29l13 6 16-11m-77 29 12 5 15-10" stroke="#563b9c" stroke-width="4"/><path d="M379 198v-28m-8 9 8 8 9-12m55 13v-57m-15 17 15 13 13-21m-47 56v-40m-11 12 11 12 10-18" stroke-width="4"/></g></svg>`;
+      function nav() {
+        return `${brand}<nav>${Object.entries(tabs)
+          .slice(0, -1)
+          .map(([k, t]) => btn("tab", t, k, tab === k ? "on" : "", k))
+          .join(
+            "",
+          )}<small>Kanäle</small>${["", ...S.channels.map((c) => c.id)].map((id) => `<button class="${filter === id ? "on" : ""}" data-a="filter" data-id="${id}">${id ? dot(id) : icon("queue")}${esc(channel(id)?.name || "Alle Kanäle")}<b>${S.posts.filter((p) => p.state !== "published" && (!id || p.c === id)).length}</b></button>`).join("")}</nav>
+<div style="margin-top:auto">${mode === "sample" ? btn("sample", "Zum eigenen Plan", "", "on nav") : btn("sample", "Beispiele ansehen", "", "nav ghost")}${btn("tab", "Einstellungen", "settings", "nav " + (tab === "settings" ? "on" : ""), "settings")}
+<div class="row"><a class="btn ghost" aria-label="Projekt auf GitHub" href="https://github.com/GodModeAI2025/redaktionstakt" target="_blank" rel="noopener noreferrer">${icon("git")}</a><small>${db || local ? "Lokal gespeichert" : "Nur temporär"}</small></div></div>`;
+      }
+      const actNew = () =>
+        tab === "idea"
+          ? btn("newIdea", "Neue Idee", "", "primary", "plus")
+          : btn("new", "Beitrag", "", "primary", "plus");
+      const matches = (p) =>
+        [p.title, p.topic, p.text, p.campaign, p.tags]
+          .join(" ")
+          .toLowerCase()
+          .includes(search.toLowerCase());
+      const selected = () =>
+        S.posts
+          .filter((p) => (!filter || p.c === filter) && matches(p))
+          .sort((a, b) => (a.at || "x").localeCompare(b.at || "x"));
+      function render() {
+        $("#toast").style.display = "none";
+        today = day(Date.now());
+        $("#rail").innerHTML = nav();
+        $("#top").innerHTML = brand + btn("nav", "Menü", "", "", "queue");
+        page.innerHTML = `${mode === "sample" ? `<div class="spread sample gold">Beispielbereich · Versand gesperrt ${btn("sample", "Beispiele verlassen")}</div>` : ""}${!db && !local ? '<p class="danger">Speicher fehlt. Vor dem Schließen sichern. Versand gesperrt.</p>' : ""}<div id="drafts"></div><div class="spread"><h1>${tabs[tab]}</h1>${["chart", "settings"].includes(tab) ? "" : actNew()}</div>
+${
+  !["settings", "chart"].includes(tab)
+    ? `<div class="row noPrint"><input type="search" class="grow" id="search" placeholder="Titel, Kampagne, Tag …" aria-label="Suchen" value="${esc(search)}">${tab !== "idea" ? `<select class="grow" aria-label="Kanalfilter" id="channels">${opt("", "Alle Kanäle", filter)}${S.channels.map((c) => opt(c.id, c.name, filter)).join("")}</select>` : ""}${
+        tab === "queue"
+          ? `<select class="grow" aria-label="Status" id="status">${opt("", "Offene Beiträge", state)}${opt("due", "Rückstand", state)}${Object.entries(
+              labels,
+            )
+              .map(([k, t]) => opt(k, t, state))
+              .join("")}${opt("all", "Alle Beiträge", state)}</select>`
+          : ""
+      }</div>`
+    : ""
+}
+<div id="content"></div>`;
+        content();
+        drafts().catch(fail);
+      }
+      function content() {
+        let ps = selected(),
+          allDue = S.posts.filter(due),
+          upcoming = S.posts
+            .filter((p) => approved(p) && p.at && !due(p))
+            .sort((a, b) => a.at.localeCompare(b.at))[0];
+        let h = "";
+        if (tab === "queue") {
+          let visible = ps.filter((p) =>
+            !state
+              ? p.state !== "published"
+              : state === "all" ||
+                (state === "due" ? due(p) : p.state === state),
+          );
+          let first = !S.posts.length;
+          h = `<section class="banner">${art}<div><div class="eyebrow">${dateName(today, { weekday: "long", day: "numeric", month: "long" })}</div><h2>${first ? "Was steht heute an?" : allDue.length ? `${allDue.length} ${allDue.length === 1 ? "Beitrag wartet" : "Beiträge warten"} auf Übergabe` : upcoming ? "Als Nächstes" : "Alles im Blick"}</h2><p>${first ? "Halte eine Idee fest oder plane gleich den ersten Beitrag." : allDue.length ? "Die Termine sind erreicht. Prüfe die Freigaben vor dem Senden." : upcoming ? esc(upcoming.title) + " · " + stamp(upcoming.at) : "Noch kein freigegebener Termin in der Zukunft."}</p>${first ? btn("newIdea", "Idee festhalten", "", "", "idea") : allDue.length ? btn("due", "Rückstand öffnen", "", "", "send") : btn("tab", "Kalender öffnen", "cal", "", "cal")}</div></section>
+<div class="spread listhead"><h2>${state ? $("#status").selectedOptions[0].textContent : "Redaktionsplan"} · ${visible.length}</h2>${btn("zone", S.zone, "", "ghost")}</div>${visible.map(item).join("") || empty(first ? "Deine Warteschlange ist noch leer." : "Keine passenden Beiträge.", first ? btn("sample", "Beispiele ansehen") : btn("reset", "Filter zurücksetzen"))}`;
+        } else if (tab === "cal") h = calendar(ps);
+        else if (tab === "idea")
+          h = `<div class="tiles listhead">${
+            S.ideas
+              .filter(matches)
+              .map(
+                (i) =>
+                  `<article class="card"><span class="chip purple">${icon("idea")}${esc(i.topic || "Idee")}</span><h2>${esc(i.title)}</h2><p class="preserve">${esc(i.text)}</p><p class="muted">${esc([i.campaign, i.tags].filter(Boolean).join(" · "))}</p><div class="row">${btn("convert", "Beitrag erstellen", i.id, "primary")}${btn("idea", "Bearbeiten", i.id)}${btn("taskIdea", "Als Aufgabe", i.id, "ghost")}${btn("deleteIdea", "Löschen", i.id, "ghost danger")}</div></article>`,
+              )
+              .join("") ||
+            empty(
+              "Sammle Themen, bevor du dich für einen Kanal entscheidest.",
+              btn("newIdea", "Idee festhalten"),
+            )
+          }</div>`;
+        else if (tab === "review")
+          h =
+            `<div class="row listhead">${btn("openReview", "Paket prüfen")}${btn("openReply", "Antwort einlesen")}</div><p class="muted">Nur die aktuelle Version kann freigegeben werden. Ein Paket enthält den ausgewählten Beitrag samt Medien.</p>` +
+            ["review", "changes", "ok"]
+              .map(
+                (s) =>
+                  `<h3 class="listhead">${labels[s]}</h3>` +
+                  (ps
+                    .filter((p) => p.state === s)
+                    .map(item)
+                    .join("") || "<small>Keine Beiträge</small>"),
+              )
+              .join("");
+        else if (tab === "settings") h = settings();
+        else h = analytics();
+        $("#content").innerHTML = h;
+      }
+      function empty(text, action = "") {
+        return `<div class="card listhead"><p>${esc(text)}</p>${action}</div>`;
+      }
+      function badge(p) {
+        return `<span class="chip ${due(p) || ["changes", "pending"].includes(p.state) ? "gold" : approved(p) || p.state === "published" ? "green" : "purple"}">${due(p) ? "Fällig" : p.state === "published" && p.log.some((x) => x.msg.startsWith("Importierter Nachweis")) ? "Importierter Nachweis" : labels[p.state]}</span>`;
+      }
+      function item(p) {
+        return `<article class="item">${p.media.length ? `<img class="thumb" src="${p.media[0].data}" alt="${esc(p.media[0].alt)}">` : `<div class="thumb purple">${icon("file")}</div>`}
+<div class="meta"><div class="row"><span class="chip">${dot(p.c)}${esc(channel(p.c).name)}</span>${badge(p)}<time>${stamp(p.at)}</time></div><h3>${esc(p.title)}</h3><div class="copy">${esc(p.text)}</div>${p.receipt ? `<small>${esc(receiptText(p))}</small>` : ""}</div><div class="row act">${!locked(p) ? btn("move", "Termin", p.id, "ghost", "cal") : ""}${btn("detail", approved(p) ? "Übergabe" : p.state === "review" ? "Prüfen" : "Öffnen", p.id, due(p) ? "primary" : "", "next")}</div></article>`;
+      }
+      function calendar(ps) {
+        let week = view === "week",
+          first = week ? cursor : cursor.slice(0, 8) + "01",
+          start = add(first, -((wd(first) + 6) % 7));
+        return `<div class="spread listhead"><div class="row">${btn("prev", "Zurück", "", "", "prev")}${btn("today", "Heute")}${btn("next", "Weiter", "", "", "next")}</div><div class="row">${btn("view", "Woche", "week", week ? "on" : "")}${btn("view", "Monat", "month", week ? "" : "on")}</div></div>
+<div class="spread"><h2>${week ? dateName(start) + " – " + dateName(add(start, 6)) : dateName(first, { month: "long", year: "numeric" })}</h2><small>${esc(S.zone)}</small></div><p class="muted">Tag zum Planen öffnen. Zum Verschieben ziehen oder am Beitrag Alt + ← / → für einen Tag, ↑ / ↓ für eine Woche drücken. Eine Verschiebung hebt die Freigabe auf.</p>
+<div class="grid ${view}">${Array.from({ length: week ? 7 : 42 }, (_, n) => {
+          let d = add(start, n),
+            list = ps.filter((p) => p.at && day(p.at) === d);
+          return `<div class="day ${d === today ? "today" : ""} ${!week && d.slice(0, 7) !== first.slice(0, 7) ? "other" : ""}" data-day="${d}"><button data-a="day" data-id="${d}" aria-label="${dateName(d)} · ${list.length} Beiträge">${week || n < 7 ? ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][wd(d)] : ""} <b>${+d.slice(8)}</b><span>${list
+            .slice(0, 3)
+            .map((p) => dot(p.c))
+            .join(
+              "",
+            )}</span></button>${list.map((p) => `<button class="entry" style="--c:${color(p.c)}" data-a="detail" data-id="${p.id}" draggable="${!locked(p)}"><b>${wall(p.at).slice(11)}</b>${esc(p.title)}<small>${esc(channel(p.c).name)} · ${labels[p.state]}</small></button>`).join("")}</div>`;
+        }).join("")}</div><h3>Ohne Termin</h3>${
+          ps
+            .filter((p) => !p.at && !locked(p))
+            .map(item)
+            .join("") || "<small>Keine offenen Entwürfe ohne Termin.</small>"
+        }`;
+      }
+      function move(id, date) {
+        let p = post(id);
+        check(!locked(p), "Bereits übergeben.");
+        show(
+          "Termin verschieben",
+          `<h3>${esc(p.title)}</h3>${field("date", channel(p.c).name + " · " + S.zone, date ? date + "T" + wall(p.at).slice(11) : p.at ? wall(p.at) : "", "datetime-local")}<p>Bei einer Änderung beginnt die Freigabe erneut.</p><div class="row">${btn("slot", "Nächster freier Platz", id)}${btn("saveMove", "Termin speichern", id, "primary")}</div>`,
+        );
+      }
+      document.addEventListener("keydown", (e) => {
+        let b = e.target.closest(".entry"),
+          n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[
+            e.key
+          ];
+        if (e.altKey && b && n && b.draggable) {
+          e.preventDefault();
+          move(b.dataset.id, add(day(post(b.dataset.id).at), n));
+        }
+      });
+      let dragging = "";
+      document.addEventListener("dragstart", (e) => {
+        let b = e.target.closest(".entry");
+        if (b && b.draggable) {
+          dragging = b.dataset.id;
+          e.dataTransfer.setData("text/plain", dragging);
+        }
+      });
+      document.addEventListener("dragend", () => (dragging = ""));
+      document.addEventListener("dragover", (e) => {
+        if (dragging && e.target.closest(".day")) e.preventDefault();
+      });
+      document.addEventListener("drop", (e) => {
+        let d = e.target.closest(".day");
+        if (d && dragging) {
+          e.preventDefault();
+          move(dragging, d.dataset.day);
+          dragging = "";
+        }
+      });
+
+      let recoveries = [],
+        draftChain = Promise.resolve();
+      async function drafts() {
+        let data = (await record(mode + "draft")) || {};
+        recoveries = Object.values(data);
+        if ($("#drafts"))
+          $("#drafts").innerHTML = recoveries
+            .filter((f) => f.key !== form?.key)
+            .map(
+              (f) =>
+                `<div class="row"><small>Zwischenstand · ${esc(f.title || "Ohne Titel")}</small>${btn("recover", "Fortsetzen", f.key)}${btn("discard", "Verwerfen", f.key, "ghost")}</div>`,
+            )
+            .join("");
+      }
+      function autosave(remove = false) {
+        if (!form) return;
+        let data = clone(form),
+          name = mode + "draft";
+        draftChain = draftChain
+          .then(() =>
+            record(name, (all) => {
+              let drafts = all || {};
+              if (remove) delete drafts[data.key];
+              else drafts[data.key] = data;
+              return drafts;
+            }),
+          )
+          .catch(fail);
+        return draftChain;
+      }
+      function edit(kind, source = {}, date = "", copy = false) {
+        let id = copy ? "" : source.id || "",
+          base = source.c || filter || S.channels[0].id;
+        form = {
+          kind,
+          id,
+          key: uid(),
+          original: id ? JSON.stringify(source) : "",
+          group: source.group || uid(),
+          title: source.title || "",
+          campaign: source.campaign || "",
+          tags: source.tags || "",
+          topic: source.topic || "",
+          text: source.text || "",
+          media: clone(source.media || []),
+          variants: S.channels.map((c) => ({
+            id: c.id,
+            on: c.id === base,
+            text: source.text || "",
+            when: date
+              ? date + "T09:00"
+              : !copy && source.at
+                ? wall(source.at)
+                : "",
+          })),
+          zone: S.zone,
+        };
+        editor();
+      }
+      function editor() {
+        let f = form,
+          idea = f.kind === "idea";
+        show(
+          idea
+            ? "Idee festhalten"
+            : f.id
+              ? "Beitrag bearbeiten"
+              : "Beitrag planen",
+          `<div id="editor">
+${field("title", "Arbeitstitel", f.title, "text", 'maxlength="180"')}
+<div class="split">${field("topic", "Thema", f.topic)}${field("campaign", "Kampagne", f.campaign)}</div>
+${field("tags", "Tags, mit Komma trennen", f.tags)}
+${
+  idea
+    ? area("body", "Notiz", f.text)
+    : `<h3>Kanäle und Varianten</h3><p class="muted">Jeder Kanal erhält einen eigenen Beitrag mit eigener Freigabe. Die Medien werden beim Erstellen übernommen.</p>
+${f.variants
+  .filter((v) => !f.id || v.on)
+  .map(
+    (v) =>
+      `<div class="card" style="margin-bottom:10px"><label class="row">${!f.id ? `<input type="checkbox" class="choose" data-c="${v.id}" ${v.on ? "checked" : ""}>` : ""}${dot(v.id)}${esc(channel(v.id)?.name)}</label><div id="part${v.id}" ${v.on ? "" : "hidden"}>${area("body" + v.id, "Beitragstext", v.text)}<div class="spread"><small id="count${v.id}"></small>${!f.id ? btn("copyText", "Text auf Auswahl übertragen", v.id, "ghost") : ""}</div>${field("date" + v.id, "Termin · " + S.zone + " (optional)", v.when, "datetime-local")}${btn("suggest", "Nächster freier Platz", v.id, "", "cal")}</div></div>`,
+  )
+  .join("")}
+<h3>Bilder · bis zu vier</h3><p class="muted">JPEG, PNG oder WebP bis je 3 MB. Originale können Standortdaten enthalten. Alternativtext für die Prüfung erforderlich.</p>
+<input aria-label="Bilder auswählen" id="images" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<div id="imagesList"></div>`
+}
+<hr><div class="row">${btn("store", idea ? "Idee speichern" : "Entwurf speichern", "", "primary")}${!idea ? btn("preview", "Vorschau") : ""}${btn("cancelEdit", "Verwerfen", "", "ghost")}</div><small>Lokaler Zwischenstand bei Eingabe. „Schließen“ behält ihn.</small></div>`,
+        );
+        if (!idea) {
+          drawMedia();
+          counts();
+        }
+      }
+      function drawMedia() {
+        $("#imagesList").innerHTML = form.media
+          .map(
+            (m, i) =>
+              `<div class="item"><img class="thumb" alt="" src="${m.data}"><div class="grow">${field("alt" + i, "Alternativtext " + (i + 1), m.alt, "text", 'maxlength="1500"')}${btn("remove", "Entfernen", i, "ghost danger")}</div></div>`,
+          )
+          .join("");
+      }
+      function counts() {
+        for (let v of form.variants)
+          if ($("#count" + v.id)) {
+            let n = [...v.text].length,
+              max = channel(v.id).limit;
+            $("#count" + v.id).innerHTML =
+              `<span class="${n > max ? "danger" : ""}">${n} / ${max} Zeichen</span>`;
+          }
+      }
+      function capture() {
+        let f = form;
+        for (let key of ["title", "topic", "campaign", "tags"])
+          f[key] = $("#" + key).value;
+        if (f.kind === "idea") f.text = $("#body").value;
+        else {
+          for (let v of f.variants)
+            if ($("#body" + v.id)) {
+              v.text = $("#body" + v.id).value;
+              v.when = $("#date" + v.id).value;
+            }
+          f.media.forEach((m, i) => (m.alt = $("#alt" + i).value));
+          counts();
+        }
+        autosave();
+      }
+      function toData(file) {
+        check(
+          ["image/png", "image/jpeg", "image/webp"].includes(file.type) &&
+            file.size <= 3000000,
+          "Nur JPEG, PNG, WebP bis 3 MB.",
+        );
+        return new Promise((ok, no) => {
+          let r = new FileReader();
+          r.onload = () => ok({ data: r.result, alt: "", name: file.name });
+          r.onerror = no;
+          r.readAsDataURL(file);
+        });
+      }
+      async function imageCheck(m) {
+        check(
+          typeof m.alt === "string" &&
+            typeof m.name === "string" &&
+            typeof m.data === "string" &&
+            m.data.length <= 4000050 &&
+            /^data:image\/(?:png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/|webp;base64,UklGR)[a-zA-Z0-9+/=]+$/.test(
+              m.data,
+            ),
+          "Bilddaten ungültig.",
+        );
+        let img = new Image();
+        img.src = m.data;
+        await img.decode();
+        check(
+          img.naturalWidth * img.naturalHeight <= 40000000,
+          "Bild zu groß.",
+        );
+      }
+      function preview(p) {
+        return `<article class="card"><small>${esc(p.name || channel(p.c).name)} · ${stamp(p.at)}</small><p class="preserve">${esc(p.text)}</p><div class="media">${p.media.map((m) => `<figure><img src="${m.data}" alt="${esc(m.alt)}"><figcaption class="muted">Alt · ${esc(m.alt || "fehlt")}</figcaption></figure>`).join("")}</div></article>`;
+      }
+      function formData() {
+        let f = form;
+        check(f.title.trim(), "Arbeitstitel ergänzen.");
+        let base = {
+          title: f.title.trim(),
+          topic: f.topic,
+          tags: f.tags,
+          campaign: f.campaign,
+        };
+        if (f.kind === "idea") return { ...base, text: f.text };
+        let variants = f.variants.filter((v) => v.on);
+        check(variants.length, "Mindestens einen Kanal auswählen.");
+        return variants.map((v) => {
+          check(
+            channel(v.id) && S.zone === f.zone,
+            "Kanal oder Zeitzone geändert. Zwischenstand neu anlegen.",
+          );
+          let at = utc(v.when);
+          check(!conflict(v.id, at, f.id), "Termin im Kanal bereits belegt.");
+          return {
+            title: base.title,
+            text: v.text,
+            topic: base.topic,
+            tags: base.tags,
+            campaign: base.campaign,
+            c: v.id,
+            at,
+            media: f.media,
+          };
+        });
+      }
+      async function storeForm() {
+        let data = formData(),
+          f = form,
+          ids = [];
+        await save((s) => {
+          let list = f.kind === "idea" ? s.ideas : s.posts;
+          if (f.id) {
+            let p = list.find((p) => p.id === f.id);
+            check(
+              JSON.stringify(p) === f.original,
+              "Dieser Eintrag wurde geändert. Text separat sichern und aktuellen Stand öffnen.",
+            );
+            if (f.kind === "idea") Object.assign(p, data);
+            else {
+              revise(p, data[0]);
+              ids.push(p.id);
+            }
+          } else if (f.kind === "idea") list.unshift({ ...data, id: uid() });
+          else
+            for (let d of data) {
+              let p = createPost(d, f.group);
+              list.push(p);
+              ids.push(p.id);
+            }
+        });
+        await autosave(true);
+        form = null;
+        modal.close();
+        filter = search = state = "";
+        tab = ids.length ? "queue" : "idea";
+        render();
+        if (ids.length === 1) detail(ids[0]);
+        else
+          notice(
+            ids.length
+              ? `${ids.length} Entwürfe gespeichert`
+              : "Idee gespeichert",
+          );
+      }
+      function receiptText(p) {
+        let r = p.receipt;
+        return r
+          ? [
+              r.host || "Manuell",
+              r.account,
+              r.id,
+              r.note,
+              r.time ? stamp(r.time) : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : "";
+      }
+      function detail(id) {
+        let p = post(id);
+        check(p, "Beitrag nicht mehr vorhanden.");
+
+        show(
+          "Beitragsakte",
+          `<div class="spread">${badge(p)}<small>Version ${p.v} · ${esc(S.zone)}</small></div><h2>${esc(p.title)}</h2><p class="muted">${esc([p.topic, p.campaign, p.tags].filter(Boolean).join(" · "))}</p>${preview(p)}<p>${esc(receiptText(p))}</p>
+<div class="row">${!locked(p) ? btn("edit", "Bearbeiten", id, "", "edit") + btn("move", "Termin", id) : ""}
+${["draft", "changes"].includes(p.state) ? btn("submit", "Zur Prüfung", id, "primary") : ""}
+${p.state === "review" ? btn("approve", "Freigeben", id, "primary") + btn("package", "Prüfpaket", id) : ""}
+${approved(p) ? btn("handover", "Übergabe öffnen", id, "primary", "send") + btn("withdraw", "Freigabe entziehen", id) : ""}
+${p.state === "held" ? `<p>Importierte Übergabe. Vor einer weiteren Bearbeitung in der Instanz prüfen. Aus dieser Sicherung kann weder gesendet noch abgesagt werden.</p>${btn("release", "Keine Übergabe erfolgt", id)}${!p.at || p.at <= iso() ? btn("manual", "Veröffentlichung belegen", id) : ""}` : ""}${p.state === "pending" ? btn("retry", "Übertragung prüfen", id, "primary") : ""}
+${p.state === "scheduled" ? btn("cancelServer", "Servertermin absagen", id) + (p.at <= iso() ? btn("manual", "Veröffentlichung belegen", id) : "") : ""}
+${p.state === "published" ? btn("metric", "Kennzahlen erfassen", id, "primary") : ""}${btn("task", "Als Aufgabe", id, "ghost")}${btn("variant", "Neue Variante", id, "ghost")}</div>
+${p.state === "scheduled" ? '<p class="muted">Nur die Planung wurde bestätigt. Bis zur bestätigten Absage bleibt die Version gesperrt. Veröffentlichung im Konto kontrollieren.</p>' : ""}
+<hr>${area("comment", "Redaktionskommentar")}<div class="row">${btn("comment", "Kommentieren", id)}${["review", "ok"].includes(p.state) ? btn("changes", "Änderung anfordern", id) : ""}</div>
+${
+  p.versions.length
+    ? `<h3>Versionsvergleich</h3><select aria-label="Vergleichsversion" id="version">${[
+        ...p.versions,
+      ]
+        .reverse()
+        .map((v) => opt(v.v, "Version " + v.v + " mit " + p.v, ""))
+        .join("")}</select><div id="compare" data-id="${id}"></div>`
+    : ""
+}
+<h3>Verlauf</h3>${[...p.log]
+            .reverse()
+            .map(
+              (x) => `<div><time>${stamp(x.at)}</time> · ${esc(x.msg)}</div>`,
+            )
+            .join("")}
+${!locked(p) ? `<hr>${btn("delete", "Beitrag löschen", id, "ghost danger")}` : ""}`,
+        );
+        if (p.versions.length) compare(id);
+      }
+      function compare(id) {
+        let p = post(id),
+          v = p.versions.find((x) => x.v === +val("version"));
+        $("#compare").innerHTML =
+          `<div class="split">${[v, p].map((x) => `<div><h3>V${x.v} · ${esc(x.title)}</h3><p class="muted">${esc([x.campaign, x.topic, x.tags].join(" · "))}</p>${preview(x)}</div>`).join("")}</div>`;
+      }
+      async function mutate(id, fn, expected = editingRev) {
+        await save((s) => {
+          let p = s.posts.find((p) => p.id === id);
+          check(p);
+          fn(p, s);
+        }, expected);
+      }
+      async function workflow(action, id) {
+        let comment = $("#comment") ? val("comment") : "";
+        await mutate(id, (p) => {
+          if (action === "comment") {
+            check(comment, "Kommentar ergänzen.");
+            log(p, "Kommentar · " + comment);
+            return;
+          }
+          check(!locked(p), "Version gesperrt.");
+          if (action === "submit") {
+            validate(p);
+            p.state = "review";
+          }
+          if (action === "approve") {
+            check(p.state === "review");
+            validate(p);
+            p.state = "ok";
+            p.approved = p.v;
+          }
+          if (action === "changes") {
+            check(comment, "Bitte beschreibe die gewünschte Änderung.");
+            p.state = "changes";
+          }
+          if (action === "withdraw") p.state = "draft";
+          if (action !== "approve") p.approved = 0;
+          p.ticket = "";
+          log(
+            p,
+            `${labels[p.state]} · Version ${p.v}${comment ? " · " + comment : ""}`,
+          );
+        });
+        detail(id);
+      }
+      function task(p) {
+        json("arbeitsschritte", {
+          format: "arbeitsschritte/1",
+          tasks: [
+            {
+              id: "redaktionstakt-" + p.id,
+              title: p.title,
+              notes: p.text,
+              due: p.at ? day(p.at) : "",
+              priority: 2,
+              durationMinutes: 30,
+              assignee: "",
+              project: p.campaign,
+              done: p.state === "published",
+            },
+          ],
+        });
+      }
+
+      const uuid = (s) =>
+        typeof s === "string" &&
+        /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(s);
+      const timeOK = (s) =>
+        typeof s === "string" &&
+        Number.isFinite(Date.parse(s)) &&
+        new Date(s).toISOString() === s;
+      const dayOK = (s) =>
+        typeof s === "string" &&
+        /^\d{4}-\d\d-\d\d$/.test(s) &&
+        Number.isFinite(Date.parse(s)) &&
+        add(s, 0) === s;
+      function shape(o, keys) {
+        check(
+          o &&
+            typeof o === "object" &&
+            !Array.isArray(o) &&
+            Object.keys(o).sort().join(" ") ===
+              keys.split(" ").sort().join(" ") &&
+            keys.split(" ").every((k) => Object.hasOwn(o, k)),
+        );
+      }
+      function strings(o, keys) {
+        for (let k of keys.split(" "))
+          check(typeof o[k] === "string" && o[k].length <= 50000);
+      }
+      let inbound;
+      function requestOf(p) {
+        return {
+          format: "redaktionstakt/pruefung-1",
+          ticket: p.ticket,
+          v: p.v,
+          name: channel(p.c).name,
+          title: p.title,
+          text: p.text,
+          at: p.at,
+          media: p.media.map(({ alt, data }) => ({ alt, data, name: "Bild" })),
+        };
+      }
+      async function makePackage(id) {
+        await mutate(id, (p) => {
+          check(p.state === "review");
+          validate(p);
+          p.ticket = uid();
+          log(p, "Prüfpaket erstellt · ältere Pakete ungültig");
+        });
+        let data = requestOf(post(id));
+        json("pruefung", { data, digest: await hash(data) });
+        detail(id);
+      }
+      function upload(a, label, accept = ".json") {
+        show(
+          label,
+          `<p>${a === "takeReview" ? "Nur Pakete aus vertrauenswürdiger Quelle prüfen. Die Daten bleiben in diesem Fenster." : a === "takeReply" ? "Den Vergleichscode über einen zweiten, vertrauenswürdigen Weg erfragen." : a === "takeBackup" ? "Die Sicherung ersetzt den gewählten Bereich. Offene Freigaben müssen erneuert werden." : "Erwartet die Spalten der CSV-Ausgabe. Gleicher Beitrag und Tag ersetzen den Tageswert."}</p><input type="file" id="file" aria-label="Datei" accept="${accept}">${a === "takeReply" ? field("fingerprint", "Vergleichscode (12 Zeichen)") : ""}<div class="row listhead">${btn(a, "Einlesen", "", "primary")}</div>`,
+        );
+      }
+      async function readFile(csv = false) {
+        let f = $("#file").files[0];
+        check(f && f.size < 125000000, "Datei bis 125 MB auswählen.");
+        let text = await f.text();
+        if (csv) return text;
+        try {
+          return JSON.parse(text);
+        } catch {
+          throw Error("Keine gültige JSON-Datei.");
+        }
+      }
+      async function takeReview() {
+        let file = await readFile(),
+          p = file.data;
+        shape(file, "data digest");
+        shape(p, "format ticket v name title text at media");
+        check(
+          p.format === "redaktionstakt/pruefung-1" &&
+            uuid(p.ticket) &&
+            Number.isSafeInteger(p.v) &&
+            (!p.at || timeOK(p.at)) &&
+            (await hash(p)) === file.digest,
+          "Prüfpaket beschädigt.",
+        );
+        strings(p, "name title text at");
+        check(Array.isArray(p.media) && p.media.length <= 4);
+        for (let m of p.media) {
+          shape(m, "alt data name");
+          await imageCheck(m);
+        }
+        inbound = file;
+        show(
+          "Externe Prüfung",
+          `<h3>${esc(p.title)} · Version ${p.v}</h3><p>${esc(S.zone)}</p>${preview(p)}${area("answer", "Rückmeldung")}<div class="row">${btn("answer", "Freigeben", "ok", "primary")}${btn("answer", "Änderung anfordern", "changes")}</div>`,
+        );
+      }
+      async function answer(state) {
+        let note = val("answer");
+        check(note || state === "ok", "Bitte Änderungswunsch eintragen.");
+        let out = {
+          format: "redaktionstakt/antwort-1",
+          ticket: inbound.data.ticket,
+          digest: inbound.digest,
+          state,
+          note,
+        };
+        json("antwort", out);
+        show(
+          "Antwort erstellt",
+          `<p>Die Antwortdatei zurückgeben und diesen Code getrennt mitteilen, etwa telefonisch. Er bestätigt den Inhalt der Datei. Die Identität selbst muss persönlich geprüft werden.</p><h2>${(await hash(out)).slice(0, 12)}</h2>`,
+        );
+      }
+      async function takeReply() {
+        let r = await readFile();
+        shape(r, "format ticket digest state note");
+        strings(r, "note");
+        check(
+          r.format === "redaktionstakt/antwort-1" &&
+            uuid(r.ticket) &&
+            ["ok", "changes"].includes(r.state) &&
+            (await hash(r)).slice(0, 12) === val("fingerprint").toLowerCase(),
+          "Vergleichscode oder Antwort ungültig.",
+        );
+        let p = S.posts.find((p) => p.ticket === r.ticket);
+        check(
+          p && p.state === "review" && (await hash(requestOf(p))) === r.digest,
+          "Veraltetes oder unbekanntes Paket.",
+        );
+        await mutate(p.id, (x) => {
+          validate(x);
+          x.ticket = "";
+          x.state = r.state;
+          x.approved = r.state === "ok" ? x.v : 0;
+          log(x, `Extern · ${labels[x.state]} · Version ${x.v} · ${r.note}`);
+        });
+        detail(p.id);
+      }
+      function bytes(m) {
+        return Uint8Array.from(atob(m.data.split(",")[1]), (c) =>
+          c.charCodeAt(0),
+        );
+      }
+      function mediaFiles(p) {
+        return p.media.map(
+          (m, i) =>
+            new File(
+              [bytes(m)],
+              "bild-" + (i + 1) + "." + m.data.slice(11, m.data.indexOf(";")),
+              { type: m.data.slice(5, m.data.indexOf(";")) },
+            ),
+        );
+      }
+      function zip(files) {
+        let offset = 0,
+          local = [],
+          central = [];
+        function header(...items) {
+          let b = new Uint8Array(items.reduce((s, [len]) => s + len, 0)),
+            o = 0;
+          for (let [len, v] of items)
+            for (let k = 0; k < len; k++) b[o++] = v >>> (k * 8);
+          return b;
+        }
+        for (let [name, data] of files) {
+          let crc = -1;
+          for (let b of data) {
+            crc ^= b;
+            for (let k = 0; k < 8; k++)
+              crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+          }
+          let n = encode(name),
+            shared = header(
+              [2, 20],
+              [2, 0],
+              [2, 0],
+              [2, 0],
+              [2, 33],
+              [4, ~crc],
+              [4, data.length],
+              [4, data.length],
+              [2, n.length],
+              [2, 0],
+            );
+          local.push(header([4, 0x04034b50]), shared, n, data);
+          central.push(
+            header([4, 0x02014b50], [2, 20]),
+            shared,
+            header([2, 0], [2, 0], [2, 0], [4, 0], [4, offset]),
+            n,
+          );
+          offset += 30 + n.length + data.length;
+        }
+        return new Blob(
+          [
+            ...local,
+            ...central,
+            header(
+              [4, 0x06054b50],
+              [4, 0],
+              [2, files.length],
+              [2, files.length],
+              [4, central.reduce((s, e) => s + e.length, 0)],
+              [4, offset],
+              [2, 0],
+            ),
+          ],
+          { type: "application/zip" },
+        );
+      }
+      async function mediaZip(p) {
+        let files = mediaFiles(p);
+        let list = [
+          ["beitrag.txt", encode(p.text)],
+          [
+            "alternativtexte.txt",
+            encode(
+              files.map((f, i) => f.name + "\n" + p.media[i].alt).join("\n\n"),
+            ),
+          ],
+        ];
+        for (let f of files)
+          list.push([f.name, new Uint8Array(await f.arrayBuffer())]);
+        download("uebergabe.zip", zip(list), "application/zip");
+      }
+      function ics(p) {
+        check(p.at, "Zunächst einen Termin eintragen.");
+        let format = (t) => t.replace(/[:-]|\.\d{3}/g, "");
+        download(
+          "erinnerung.ics",
+          [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Redaktionstakt//DE",
+            "BEGIN:VEVENT",
+            "UID:" + p.id + "@redaktionstakt.local",
+            "DTSTAMP:" + format(iso()),
+            "DTSTART:" + format(p.at),
+            "SUMMARY:Redaktionstakt - Beitrag uebergeben",
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:Freigabe kontrollieren",
+            "TRIGGER:-PT5M",
+            "END:VALARM",
+            "END:VEVENT",
+            "END:VCALENDAR",
+            "",
+          ].join("\r\n"),
+          "text/calendar",
+        );
+      }
+      function handover(id) {
+        let p = post(id);
+        validate(p);
+        check(approved(p), "Zuerst aktuelle Version freigeben.");
+        let mast = channel(p.c).kind === "mastodon",
+          future = p.at && p.at > iso();
+        show(
+          "Übergabe",
+          `${preview(p)}<p>${future ? "Termin noch nicht erreicht. Manuelle Bestätigung erst ab Fälligkeit." : "Freigabe liegt vor. Übergabe und Veröffentlichung getrennt bestätigen."}</p><div class="row">${btn("mediaZip", "Medienpaket", id)}${btn("copy", "Text kopieren", id)}${navigator.share ? btn("share", "Teilen", id) : ""}${p.at ? btn("ics", "Erinnerung", id) : ""}</div>
+<p class="muted">Das Medienpaket enthält Originalbilder, Text und Alternativtexte. Beim Teilen die Bildbeschreibungen im Ziel ergänzen. Kopieren und Teilen markieren nichts als veröffentlicht.</p>
+${!future && mode !== "sample" ? btn("manual", "Manuelle Veröffentlichung belegen", id) : ""}
+${mast ? `<hr><h3>Mastodon</h3>${mode === "sample" ? "Im Beispielbereich deaktiviert." : auth ? `<p>${esc(auth.host)} · ${esc(auth.account)} · öffentlich sichtbar</p>${btn("transmit", future ? "Am Server terminieren" : "Jetzt veröffentlichen", id, "primary", "send")}` : btn("connect", "Instanz verbinden", id)}` : ""}`,
+        );
+      }
+      function manual(id) {
+        let p = post(id);
+        check(
+          mode === "studio" &&
+            (approved(p) ||
+              ["pending", "scheduled", "held"].includes(p.state)) &&
+            (!p.at || p.at <= iso()),
+          "Freigabe oder Fälligkeit fehlt.",
+        );
+        show(
+          "Veröffentlichung belegen",
+          `<p>Nur bestätigen, wenn die Veröffentlichung im Ziel sichtbar ist. Keine Zugangsdaten eintragen.</p>${field("reference", "Öffentliche ID oder genauer Beleg")}${btn("confirmManual", "Als veröffentlicht bestätigen", id, "primary")}`,
+        );
+      }
+
+      const redirect = "urn:ietf:wg:oauth:2.0:oob",
+        scope = "read:accounts write:media write:statuses";
+      function hostOf(text) {
+        let u = new URL(text);
+        check(
+          (u.protocol === "https:" ||
+            (u.protocol === "http:" && u.hostname === "127.0.0.1")) &&
+            !u.search &&
+            !u.hash &&
+            !u.username &&
+            !u.password &&
+            u.pathname === "/",
+          "Reine HTTPS-Instanzadresse ohne Pfad oder Zugangsdaten eingeben.",
+        );
+        return u.origin;
+      }
+      async function request(
+        host,
+        path,
+        body,
+        token,
+        key,
+        method = body ? "POST" : "GET",
+      ) {
+        let headers = { Accept: "application/json" };
+        if (token) headers.Authorization = "Bearer " + token;
+        if (key) headers["Idempotency-Key"] = key;
+        if (
+          body &&
+          !(body instanceof FormData) &&
+          !(body instanceof URLSearchParams)
+        ) {
+          headers["Content-Type"] = "application/json";
+          body = JSON.stringify(body);
+        }
+        let r;
+        try {
+          r = await fetch(host + path, {
+            method,
+            headers,
+            body,
+            credentials: "omit",
+            cache: "no-store",
+            redirect: "error",
+            referrerPolicy: "no-referrer",
+            signal: AbortSignal.timeout(30000),
+          });
+        } catch {
+          throw Error(
+            "Keine verlässliche Antwort. Verbindung und Browserfreigabe (CORS) prüfen.",
+          );
+        }
+        check(
+          r.ok,
+          "Dienst meldet HTTP " + r.status + ". Konto und Instanz prüfen.",
+        );
+        try {
+          return await r.json();
+        } catch {
+          throw Error("Unlesbare Antwort. Status beim Dienst kontrollieren.");
+        }
+      }
+      function connect(id) {
+        check(
+          mode === "studio" && (db || (local && navigator.locks)),
+          "Nur mit sicherem lokalem Speicher im eigenen Bereich möglich.",
+        );
+        show(
+          "Mastodon verbinden",
+          `<p>Nur eine vertrauenswürdige Instanz wählen. Sie muss Browserzugriffe (CORS), App-Registrierung und OAuth per angezeigtem Code erlauben. Die Adresse wird erst nach Klick kontaktiert.</p><p>Registriert „Redaktionstakt“ mit Kontoleserecht, Medien- und Schreibrecht. Der Browser hält die Verbindung nur bis zum Trennen oder Neuladen. App bei Bedarf zusätzlich in den Kontoeinstellungen widerrufen.</p>${field("host", "Instanz (HTTPS)", "", "url", 'placeholder="https://…" autocomplete="off"')}${btn("register", "App registrieren", id, "primary")}`,
+        );
+      }
+      async function register(id) {
+        let host = hostOf(val("host"));
+        let client = await request(host, "/api/v1/apps", {
+          client_name: "Redaktionstakt",
+          redirect_uris: redirect,
+          scopes: scope,
+        });
+        check(
+          client.client_id && client.client_secret,
+          "Registrierung fehlgeschlagen.",
+        );
+        let verifier = uid().replaceAll("-", "") + uid().replaceAll("-", "");
+        let challenge = btoa(
+          String.fromCharCode(
+            ...new Uint8Array(
+              await crypto.subtle.digest("SHA-256", encode(verifier)),
+            ),
+          ),
+        )
+          .replaceAll("+", "-")
+          .replaceAll("/", "_")
+          .replaceAll("=", "");
+        pendingAuth = {
+          host,
+          verifier,
+          client_id: client.client_id,
+          client_secret: client.client_secret,
+        };
+        let url =
+          host +
+          "/oauth/authorize?" +
+          new URLSearchParams({
+            response_type: "code",
+            client_id: client.client_id,
+            redirect_uri: redirect,
+            scope,
+            code_challenge: challenge,
+            code_challenge_method: "S256",
+          });
+        show(
+          "Zugriff erlauben",
+          `<p>Auf ${esc(host)} anmelden und den angezeigten Code hier einfügen.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Autorisierung öffnen ↗</a>${field("code", "Einmalcode", "", "password", 'autocomplete="off"')}${btn("login", "Verbinden", id, "primary")}`,
+        );
+      }
+      async function login(id) {
+        let { host, client_id, client_secret, verifier } = pendingAuth;
+        let code = val("code");
+        $("#code").value = "";
+        let r = await request(
+          host,
+          "/oauth/token",
+          new URLSearchParams({
+            grant_type: "authorization_code",
+            code,
+            client_id,
+            client_secret,
+            redirect_uri: redirect,
+            code_verifier: verifier,
+            scope,
+          }),
+        );
+        check(r.access_token, "Kein Zugriff.");
+        let account = await request(
+          host,
+          "/api/v1/accounts/verify_credentials",
+          null,
+          r.access_token,
+        );
+        check(
+          account.acct && /^\d+$/.test(account.id),
+          "Konto nicht bestätigt.",
+        );
+        auth = {
+          host,
+          token: r.access_token,
+          account: account.acct + " #" + account.id,
+        };
+        pendingAuth = null;
+        modal.close();
+        render();
+        if (id) post(id).state === "pending" ? retry(id) : handover(id);
+      }
+      function verifyAuth(p) {
+        check(
+          mode === "studio" &&
+            auth &&
+            channel(p.c).kind === "mastodon" &&
+            p.approved === p.v,
+          "Aktuelle Freigabe und Konto erforderlich.",
+        );
+        if (p.receipt)
+          check(
+            p.receipt.host === auth.host && p.receipt.account === auth.account,
+            "Bitte ursprüngliches Konto verbinden.",
+          );
+        validate(p);
+      }
+      function retry(id) {
+        let p = post(id),
+          r = p.receipt;
+        show(
+          "Übertragung prüfen",
+          `<p>Die Antwort fehlt oder war fehlerhaft. Zuerst bei ${esc(r.host)} im Konto ${esc(r.account)} nachsehen, auch unter geplanten Beiträgen. Keine zweite Übergabe bei unklarem Status.</p>
+<p>Eine Wiederholung nutzt denselben Schlüssel und dieselben hochgeladenen Medien. Nur innerhalb 45 Minuten möglich. Der Dienst kann Schlüssel früher verwerfen.</p>
+<div class="row">${auth ? btn("transmit", "Mit gleichem Schlüssel wiederholen", id) : btn("connect", "Instanz verbinden", id)}${btn("manual", "Veröffentlichung belegen", id)}${btn("release", "Keine Übergabe erfolgt", id, "danger")}</div>`,
+        );
+      }
+      async function transmit(id) {
+        let p = post(id);
+        verifyAuth(p);
+        let { host, token, account } = auth,
+          repeat = p.state === "pending";
+        check(repeat || approved(p));
+        let r = repeat
+          ? clone(p.receipt)
+          : {
+              host,
+              account,
+              id: "",
+              time: iso(),
+              key: uid(),
+              planned: !!(p.at && p.at > iso()),
+              media: [],
+              note: "Antwort offen",
+            };
+        check(
+          Date.now() - Date.parse(r.time) < 2700000,
+          "Wiederholungsfrist abgelaufen. Serverstatus prüfen.",
+        );
+        function timely() {
+          check(
+            !r.planned || Date.parse(p.at) - Date.now() >= 300000,
+            "Servertermine benötigen mindestens fünf Minuten Vorlauf.",
+          );
+        }
+        timely();
+        if (
+          !confirm(
+            `${repeat ? "Nur wiederholen, wenn kein Eintrag vorhanden ist. " : ""}${p.title} · V${p.v} öffentlich über ${account} auf ${host} ${r.planned ? "für " + stamp(p.at) + " terminieren" : "jetzt veröffentlichen"}?`,
+          )
+        )
+          return;
+        await mutate(id, (x) => {
+          x.state = "pending";
+          x.receipt = r;
+          log(x, repeat ? "Wiederholung begonnen" : "Übergabe begonnen");
+        });
+        let expected = rev;
+        try {
+          let files = mediaFiles(p);
+          for (let i = r.media.length; i < files.length; i++) {
+            let fd = new FormData();
+            fd.append("file", files[i]);
+            fd.append("description", p.media[i].alt);
+            let m = await request(host, "/api/v2/media", fd, token);
+            check(
+              typeof m.id === "string" && /^\d+$/.test(m.id),
+              "Medien-ID fehlt.",
+            );
+            for (let n = 0; !m.url && n < 10; n++) {
+              await new Promise((ok) => setTimeout(ok, 1500));
+              let prev = m.id;
+              m = await request(host, "/api/v1/media/" + prev, null, token);
+              check(m.id === prev);
+            }
+            check(m.url, "Bild noch nicht verarbeitet.");
+            r.media.push(m.id);
+            await mutate(
+              id,
+              (x) => {
+                x.receipt = clone(r);
+              },
+              expected,
+            );
+            expected = rev;
+          }
+          timely();
+          let current = await record(mode),
+            target = current.data.posts.find((x) => x.id === id);
+          check(
+            current.rev === expected &&
+              target.state === "pending" &&
+              target.receipt.key === r.key &&
+              target.v === p.v &&
+              target.approved === p.v,
+            "Stand geändert. Versand angehalten.",
+          );
+          let body = {
+            status: p.text,
+            visibility: "public",
+            media_ids: r.media,
+          };
+          if (r.planned) body.scheduled_at = p.at;
+          let res = await request(host, "/api/v1/statuses", body, token, r.key);
+          check(
+            typeof res.id === "string" &&
+              /^\d+$/.test(res.id) &&
+              (r.planned
+                ? Date.parse(res.scheduled_at) === Date.parse(p.at) &&
+                  res.params?.text === p.text
+                : timeOK(res.created_at) &&
+                  res.account?.id === account.split("#").at(-1) &&
+                  typeof res.content === "string" &&
+                  !res.scheduled_at),
+            "Unerwartete Bestätigung. Konto kontrollieren.",
+          );
+          await mutate(
+            id,
+            (x) => {
+              check(
+                x.receipt?.key === r.key &&
+                  x.state === "pending" &&
+                  x.v === p.v &&
+                  x.approved === p.v,
+                "Version geändert. Status beim Dienst kontrollieren.",
+              );
+              x.state = r.planned ? "scheduled" : "published";
+              x.receipt = {
+                ...r,
+                id: res.id,
+                note: r.planned ? "Servertermin bestätigt" : "Status bestätigt",
+                time: iso(),
+              };
+              log(x, labels[x.state] + " · ID " + res.id);
+            },
+            (await record(mode)).rev,
+          );
+          detail(id);
+        } catch (e) {
+          try {
+            await mutate(
+              id,
+              (x) => log(x, "Fehler · Übertragung prüfen"),
+              expected,
+            );
+            retry(id);
+          } catch {}
+          throw e;
+        }
+      }
+      async function cancelServer(id) {
+        let p = post(id);
+        check(p.state === "scheduled");
+        if (!auth) {
+          connect("");
+          return;
+        }
+        verifyAuth(p);
+        if (
+          !confirm(
+            "Termin " +
+              p.receipt.id +
+              " auf " +
+              auth.host +
+              " wirklich absagen?",
+          )
+        )
+          return;
+        let result = await request(
+          auth.host,
+          "/api/v1/scheduled_statuses/" + p.receipt.id,
+          null,
+          auth.token,
+          null,
+          "DELETE",
+        );
+        check(
+          result && Object.keys(result).length === 0,
+          "Absage nicht bestätigt.",
+        );
+        await mutate(id, (x) => {
+          log(x, "Servertermin abgesagt · ID " + x.receipt.id);
+          x.receipt = null;
+          x.approved = 0;
+          x.state = "draft";
+        });
+        detail(id);
+      }
+
+      let report = { from: "", to: "", campaign: "", id: "" };
+      const measures = {
+        views: "Impressionen",
+        likes: "Reaktionen",
+        comments: "Kommentare",
+        shares: "Geteilt",
+      };
+      const keys = Object.keys(measures);
+      const rate = (m) =>
+        m.views && keys.every((k) => Number.isInteger(m[k]))
+          ? (
+              ((m.likes + m.comments + m.shares) / m.views) *
+              100
+            ).toLocaleString("de-DE", { maximumFractionDigits: 2 }) + " %"
+          : "–";
+      function summary(rows) {
+        let totals = {};
+        for (let k of keys)
+          totals[k] =
+            rows.length && rows.every((m) => m[k] !== null)
+              ? rows.reduce((n, m) => n + m[k], 0)
+              : null;
+        return totals;
+      }
+      function reportRows() {
+        return S.metrics
+          .filter((m) => {
+            let p = post(m.id);
+            return (
+              (!filter || p.c === filter) &&
+              (!report.id || p.id === report.id) &&
+              (!report.campaign || p.campaign === report.campaign) &&
+              (!report.from || m.date >= report.from) &&
+              (!report.to || m.date <= report.to)
+            );
+          })
+          .sort((a, b) => b.date.localeCompare(a.date));
+      }
+      function analytics() {
+        let rows = reportRows(),
+          sum = summary(rows);
+        return `<p>Tageswerte der Beiträge · ${esc(S.zone)}</p><div class="row noPrint"><select class="grow" id="channels" aria-label="Kanal">${opt("", "Alle Kanäle", filter)}${S.channels.map((c) => opt(c.id, c.name, filter)).join("")}</select>
+<select id="campaignFilter" class="grow" aria-label="Kampagne">${opt("", "Alle Kampagnen", report.campaign)}${[...new Set(S.posts.map((p) => p.campaign).filter(Boolean))].map((s) => opt(s, s, report.campaign)).join("")}</select>
+<select id="postFilter" class="grow" aria-label="Beitrag">${opt("", "Alle Beiträge", report.id)}${S.posts.map((p) => opt(p.id, p.title + " · " + channel(p.c).name, report.id)).join("")}</select>
+<label class="grow">Von<input type="date" id="from" value="${report.from}"></label><label class="grow">Bis<input type="date" id="to" value="${report.to}"></label></div>
+<div class="row">${btn("metric", "Tageswert", "", "primary", "plus")}${btn("csvIn", "CSV einlesen")}${btn("csv", "CSV exportieren")}${btn("print", "Drucken")}${btn("reset", "Alle anzeigen", "", "ghost")}</div>
+<p class="muted listhead">${esc([channel(filter)?.name, report.campaign, post(report.id)?.title, report.from, report.to].filter(Boolean).join(" · ") || "Alle Daten")} · ${rows.length} ${rows.length === 1 ? "Tageswert" : "Tageswerte"}</p>
+<div class="card"><div class="spread">${Object.entries({
+          ...measures,
+          rate: "Engagement",
+        })
+          .map(
+            ([k, v]) =>
+              `<div><small>${v}</small><div class="big">${k === "rate" ? rate(sum) : (sum[k] ?? "–")}</div></div>`,
+          )
+          .join("")}</div>
+<p class="muted">(Reaktionen + Kommentare + geteilte Inhalte) ÷ Impressionen × 100. Bei Lücken bleiben betroffene Summen und Raten offen, auch bei null Impressionen gibt es keine Rate.</p></div>
+<h2 class="listhead">Impressionen nach Kanal</h2>${S.channels
+          .filter((c) => !filter || c.id === filter)
+          .map((c) => {
+            let m = summary(rows.filter((x) => post(x.id).c === c.id));
+            return `<div class="item"><div class="grow"><div class="spread"><b>${dot(c.id)} ${esc(c.name)}</b><span>${m.views ?? "–"} · ${rate(m)}</span></div>${m.views && sum.views ? `<div class="bar" style="background:${color(c.id)};width:${(100 * m.views) / sum.views}%"></div>` : ""}</div></div>`;
+          })
+          .join("")}
+<h2 class="listhead">Einzelwerte</h2>${rows.map((m) => `<div class="item"><div class="grow"><small>${m.date} · ${esc(channel(post(m.id).c).name)} · ${esc(post(m.id).campaign)}</small><h3>${esc(post(m.id).title)} · ${rate(m)}</h3>${keys.map((k) => measures[k] + " " + (m[k] ?? "–")).join(" · ")}</div>${btn("metric", "Bearbeiten", m.id + "_" + m.date)}</div>`).join("") || empty("Noch keine Messwerte für diese Auswahl.")}`;
+      }
+      function metric(key) {
+        check(S.posts.length, "Lege zuerst einen Beitrag an.");
+        let [id, date] = key.split("_"),
+          m = S.metrics.find((m) => m.id === id && m.date === date);
+        show(
+          "Tageswert",
+          `<p>Nur Zuwächse dieses Tages erfassen. Unbekannte Felder leer lassen. Ein Eintrag je Beitrag und Tag.</p><label>Beitrag<select id="metricPost" ${m ? "disabled" : ""}>${S.posts.map((p) => opt(p.id, p.title + " · " + channel(p.c).name + " · " + p.id.slice(0, 6), id || report.id)).join("")}</select></label>${field("metricDate", "Datum", date || today, "date", m ? "disabled" : "")}<div class="split">${keys.map((k) => field(k, measures[k], m?.[k] ?? "", "number", 'min="0"')).join("")}</div><div class="row">${btn("saveMetric", "Tageswert speichern", "", "primary")}${m ? btn("delMetric", "Löschen", key, "danger") : ""}</div>`,
+        );
+      }
+      function validateMetric(m, data) {
+        shape(m, "id date " + keys.join(" "));
+        check(
+          data.posts.some((p) => p.id === m.id) &&
+            dayOK(m.date) &&
+            keys.some((k) => m[k] !== null) &&
+            keys.every(
+              (k) =>
+                m[k] === null ||
+                (Number.isSafeInteger(m[k]) && m[k] >= 0 && m[k] < 1e12),
+            ),
+          "Beitrag, Tag oder Zahl ungültig. Mindestens eine ganze, nicht negative Zahl angeben.",
+        );
+      }
+      async function metrics(rows) {
+        let unique = new Set();
+        for (let m of rows) {
+          validateMetric(m, S);
+          check(!unique.has(m.id + m.date), "Doppelter Tageswert.");
+          unique.add(m.id + m.date);
+        }
+        check(rows.length, "Keine Datenzeilen.");
+        if (
+          S.metrics.some((m) => unique.has(m.id + m.date)) &&
+          !confirm("Vorhandene Tageswerte ersetzen?")
+        )
+          return;
+        await save((s) => {
+          s.metrics = s.metrics
+            .filter((m) => !unique.has(m.id + m.date))
+            .concat(rows);
+        }, editingRev);
+        modal.close();
+        tab = "chart";
+        reset();
+      }
+      const csvHeader =
+        "BeitragID;Datum;Impressionen;Reaktionen;Kommentare;Geteilt;Kanal;Kampagne;Titel;Engagement";
+      function csv() {
+        let safe = (s) =>
+          '"' +
+          (/^[\s]*[=+\-@]/.test(s) ? "'" : "") +
+          s.replace(/[\n\r;]/g, " ").replaceAll('"', '""') +
+          '"';
+        download(
+          "tageswerte.csv",
+          "\ufeff" +
+            [
+              csvHeader,
+              ...reportRows().map((m) => {
+                let p = post(m.id);
+                return [
+                  p.id,
+                  m.date,
+                  ...keys.map((k) => m[k] ?? ""),
+                  safe(channel(p.c).name),
+                  safe(p.campaign),
+                  safe(p.title),
+                  rate(m),
+                ].join(";");
+              }),
+            ].join("\r\n"),
+          "text/csv;charset=utf-8",
+        );
+      }
+      async function takeCSV() {
+        let [head, ...lines] = (await readFile(true)).trimEnd().split(/\r?\n/);
+        check(
+          head === csvHeader ||
+            head === csvHeader.split(";").slice(0, 6).join(";"),
+          "Spalten wie in der exportierten CSV verwenden.",
+        );
+        await metrics(
+          lines.map((l) => {
+            let a = l.split(";");
+            check(a.length === head.split(";").length, "Spaltenzahl prüfen.");
+            let m = { id: a[0], date: a[1] };
+            keys.forEach((k, i) => {
+              let v = a[i + 2];
+              check(/^\d*$/.test(v), "Nur ganze Zahlen oder leere Felder.");
+              m[k] = v ? Number(v) : null;
+            });
+            return m;
+          }),
+        );
+      }
+      const dayNames = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+      function channelEdit(id) {
+        let c = channel(id) || {
+          name: "",
+          kind: "manual",
+          limit: 2000,
+          days: [1, 2, 3, 4, 5],
+          slots: ["09:00"],
+        };
+        show(
+          "Kanal und Zeitfenster",
+          `${field("channelName", "Kanalname", c.name, "text", 'maxlength="60"')}<label>Übergabe<select id="kind" ${id ? "disabled" : ""}>${opt("manual", "Manuell", c.kind)}${opt("mastodon", "Mastodon", c.kind)}</select></label>${field("limit", "Zeichenlimit (lokaler Richtwert)", c.limit, "number")}
+<div class="row">${[1, 2, 3, 4, 5, 6, 0].map((n) => `<label class="row"><input type="checkbox" class="days" value="${n}" ${c.days.includes(n) ? "checked" : ""}>${dayNames[n]}</label>`).join("")}</div>${field("slots", "Uhrzeiten in " + S.zone, c.slots.join(", "))}
+<p class="muted">Zum Beispiel 09:00, 13:30. Änderungen an Name oder Limit entziehen Freigaben. Bereits übergebene Kanäle behalten ihren Namen und ihr Limit.</p><div class="row">${btn("saveChannel", "Speichern", id, "primary")}${id ? btn("deleteChannel", "Entfernen", id, "danger") : ""}</div>`,
+        );
+      }
+      function channelCheck(c) {
+        shape(c, "id name kind limit slots days");
+        strings(c, "name");
+        check(
+          uuid(c.id) &&
+            c.name.trim() &&
+            ["manual", "mastodon"].includes(c.kind) &&
+            Number.isInteger(c.limit) &&
+            c.limit >= 1 &&
+            c.limit <= 20000 &&
+            Array.isArray(c.days) &&
+            c.days.length &&
+            c.days.every((d) => Number.isInteger(d) && d >= 0 && d <= 6) &&
+            Array.isArray(c.slots) &&
+            c.slots.length &&
+            c.slots.every(
+              (s) =>
+                typeof s === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(s),
+            ),
+          "Namen, Tage, Limit (1 bis 20.000) und Uhrzeiten im Format HH:MM prüfen.",
+        );
+      }
+      async function saveChannel(id) {
+        let c = {
+          id: id || uid(),
+          name: val("channelName"),
+          kind: val("kind"),
+          limit: +val("limit"),
+          slots: [
+            ...new Set(
+              val("slots")
+                .split(",")
+                .map((s) => s.trim()),
+            ),
+          ].sort(),
+          days: $$(".days:checked").map((i) => +i.value),
+        };
+        channelCheck(c);
+        check(
+          !S.channels.some((x) => x.id !== id && c.name === x.name),
+          "Kanalname bereits vorhanden.",
+        );
+        await save((s) => {
+          if (!id) s.channels.push(c);
+          else {
+            let current = s.channels.find((x) => x.id === id);
+            if (current.name !== c.name || current.limit !== c.limit)
+              for (let p of s.posts.filter((x) => x.c === id)) {
+                check(
+                  !locked(p),
+                  "Bereits übergebener Beitrag im Kanal. Nur Zeiten ändern.",
+                );
+                p.state = "draft";
+                p.approved = 0;
+                p.ticket = "";
+                log(p, "Kanaldaten geändert · erneute Freigabe erforderlich");
+              }
+            Object.assign(current, c);
+          }
+        }, editingRev);
+        modal.close();
+      }
+
+      function settings() {
+        return `<div class="stack">
+<section class="card"><div class="spread"><h2>Kanäle</h2>${btn("channel", "Kanal", "", "", "plus")}</div>
+<p class="muted">Zeitfenster für den nächsten freien Platz. Gültig für alle Kanäle ist ${esc(S.zone)}.</p>
+${S.channels.map((c) => `<div class="spread"><p class="grow">${dot(c.id)} <b>${esc(c.name)}</b><br><small>${c.kind === "mastodon" ? "Mastodon" : "Manuell"} · ${c.limit} Zeichen · ${c.days.map((n) => dayNames[n]).join(" ")} · ${c.slots.join(", ")}</small></p>${btn("channel", "Bearbeiten", c.id)}</div>`).join("")}${btn("zone", "Zeitzone ändern")}</section>
+<section class="card"><h2>Mastodon</h2>${mode === "sample" ? "Nur im eigenen Plan verfügbar." : auth ? `<p>${esc(auth.account)} · ${esc(auth.host)}</p>${btn("disconnect", "Trennen")}` : `<p>Optional per Browserautorisierung. Öffentlich senden oder mit mindestens fünf Minuten Vorlauf beim Dienst terminieren. Grenzen für Zeichen und Medien bestimmt die Instanz.</p>${btn("connect", "Instanz verbinden")}`}</section>
+<section class="card"><h2>Sicherung</h2><p>${mode === "sample" ? "Nur Beispieldaten" : "Eigener Plan"} · Ohne Verbindung, Anmeldecodes und ungespeicherte Eingaben. Dateien enthalten auch Kommentare, frühere Fassungen und Bilder. Vertraulich aufbewahren.</p>
+<div class="row">${btn("backup", "Sicherung exportieren")}${btn("import", "Sicherung einlesen")}${btn("restore", "Vorige Stände")}${mode === "sample" ? btn("resetSample", "Beispiele zurücksetzen") : ""}</div><p class="muted">Drei letzte Stände automatisch im Browser. Maximale Importgröße 125 MB. Offene Freigaben werden beim Einlesen zurückgesetzt. Importierte Servertermine und offene Übertragungen bleiben gesperrt, bis der Status manuell geklärt wurde. Gelöschte Browserdaten oder ein anderer Dateiort können den Zugriff auf lokale Daten beenden.</p></section>
+<section class="card"><h2>Darstellung</h2><select id="theme" aria-label="Darstellung">${[
+          ["auto", "System"],
+          ["light", "Hell"],
+          ["dark", "Dunkel"],
+          ["contrast", "Hoher Kontrast"],
+        ]
+          .map(([k, t]) => opt(k, t, tone))
+          .join("")}</select>
+<h2>Browsercheck</h2><p>Speicher · ${db ? "IndexedDB" : local ? "Lokaler Speicher (klein)" : "nur im Arbeitsspeicher"}<br>Zwischenablage · ${navigator.clipboard?.writeText ? "verfügbar" : "Text manuell markieren"}<br>Teilen · ${navigator.share ? "verfügbar" : "Medienpaket verwenden"}<br>WebMCP · ${document.modelContext?.registerTool ? (controller ? "aktiv" : "verfügbar") : "nicht verfügbar, Rückstand direkt im Plan öffnen"}</p>
+${document.modelContext?.registerTool ? btn("agent", controller ? "WebMCP deaktivieren" : "WebMCP erlauben") : ""}<p class="muted">Nach ausdrücklicher Freigabe bis zum Neuladen liefert redaktionstakt_zaehlen ausschließlich die Anzahl der fälligen oder zu prüfenden Beiträge für diesen Bereich. Eingabe „bereich“ mit „faellig“ oder „pruefung“. Keine Texte, Konten oder Schreibrechte.</p></section>
+<section class="card"><h2>So arbeitest du mit Redaktionstakt</h2><ol><li>Idee im Ideenfach sammeln. Beim Erstellen Kanäle auswählen, Texte anpassen und Bilder beschreiben.</li><li>Termin setzen oder frei lassen. Zeichen zählen als Unicode-Codepunkte. Links und Sonderzeichen kann der Dienst anders zählen.</li><li>In der Beitragsakte zur Prüfung geben. Lokal freigeben oder ein Prüfpaket in einem zweiten Browser unter Freigaben öffnen. Antwort samt separat abgeglichenem Code einlesen.</li><li>Bei Fälligkeit den Rückstand öffnen. Der Browser sendet nie automatisch. Erinnerungen als Kalenderdatei importieren. Auch bei geschlossenem Browser arbeitet nur ein bereits bestätigter Servertermin weiter.</li><li>Nachweise und Tageswerte in der Beitragsakte ergänzen. Unter Auswertung filtern, exportieren oder drucken.</li></ol><p>Version 1.0 · Kein Tracking. GitHub und externe Dienste öffnen sich nur auf Wunsch.</p></section>
+</div>`;
+      }
+      let tone = "auto",
+        dark = matchMedia("(prefers-color-scheme:dark)");
+      function paint() {
+        document.documentElement.dataset.tone =
+          tone === "auto" ? (dark.matches ? "dark" : "light") : tone;
+      }
+      dark.onchange = paint;
+      function agent() {
+        if (controller) {
+          controller.abort();
+          controller = null;
+          render();
+          return;
+        }
+        if (
+          !confirm(
+            "WebMCP für diesen Bereich aktivieren? Freigegeben wird nur die Anzahl fälliger oder zu prüfender Beiträge.",
+          )
+        )
+          return;
+        let control = new AbortController();
+        document.modelContext.registerTool(
+          {
+            name: "redaktionstakt_zaehlen",
+            description:
+              "Zählt fällige oder zu prüfende Beiträge. Keine Texte.",
+            inputSchema: {
+              type: "object",
+              properties: {
+                bereich: { type: "string", enum: ["faellig", "pruefung"] },
+              },
+              required: ["bereich"],
+              additionalProperties: false,
+            },
+            async execute({ bereich }) {
+              check(
+                !control.signal.aborted &&
+                  ["faellig", "pruefung"].includes(bereich),
+              );
+              return {
+                bereich,
+                anzahl: S.posts.filter((p) =>
+                  bereich === "faellig" ? due(p) : p.state === "review",
+                ).length,
+              };
+            },
+          },
+          { signal: control.signal },
+        );
+        controller = control;
+        render();
+      }
+      async function validateBackup(s) {
+        shape(s, "zone channels ideas posts metrics");
+        strings(s, "zone");
+        wall(Date.now(), s.zone);
+        check(
+          [s.channels, s.posts, s.ideas, s.metrics].every(Array.isArray) &&
+            s.channels.length,
+        );
+        let ids = new Set(),
+          dates = new Set(),
+          metricKeys = new Set();
+        function unique(o) {
+          check(uuid(o.id) && !ids.has(o.id));
+          ids.add(o.id);
+        }
+        for (let c of s.channels) {
+          channelCheck(c);
+          unique(c);
+        }
+        for (let i of s.ideas) {
+          shape(i, "id title text topic tags campaign");
+          unique(i);
+          strings(i, "title text topic tags campaign");
+        }
+        const fields = "title text topic tags campaign c at media v";
+        for (let p of s.posts) {
+          shape(
+            p,
+            fields + " id group receipt ticket versions state approved log",
+          );
+          unique(p);
+          check(
+            uuid(p.group) &&
+              Object.hasOwn(labels, p.state) &&
+              typeof p.state === "string" &&
+              Number.isSafeInteger(p.approved) &&
+              Array.isArray(p.log) &&
+              Array.isArray(p.versions) &&
+              p.versions.length <= 8 &&
+              (!p.ticket || uuid(p.ticket)),
+          );
+          for (let x of p.log) {
+            shape(x, "at msg");
+            check(timeOK(x.at));
+            strings(x, "msg");
+          }
+          for (let v of [p, ...p.versions]) {
+            if (v !== p) shape(v, fields);
+            check(
+              Number.isSafeInteger(v.v) &&
+                v.v > 0 &&
+                s.channels.some((c) => c.id === v.c) &&
+                (!v.at || timeOK(v.at)) &&
+                Array.isArray(v.media) &&
+                v.media.length <= 4,
+            );
+            strings(v, "title text topic tags campaign c at");
+            for (let m of v.media) {
+              shape(m, "alt name data");
+              await imageCheck(m);
+            }
+          }
+          if (p.at && p.state !== "published") {
+            check(!dates.has(p.c + p.at), "Doppelter Termin.");
+            dates.add(p.c + p.at);
+          }
+          if (locked(p)) {
+            let r = p.receipt;
+            check(r && p.approved === p.v);
+            strings(r, "id time note host account");
+            check(timeOK(r.time));
+            if (r.host) {
+              shape(r, "id time note host account planned media key");
+              check(
+                hostOf(r.host) === r.host &&
+                  typeof r.planned === "boolean" &&
+                  uuid(r.key) &&
+                  Array.isArray(r.media) &&
+                  r.media.every(
+                    (x) => typeof x === "string" && /^\d+$/.test(x),
+                  ) &&
+                  (["pending", "held"].includes(p.state)
+                    ? r.id === "" || /^\d+$/.test(r.id)
+                    : /^\d+$/.test(r.id)),
+              );
+            } else {
+              shape(r, "id time note host account");
+              check(p.state === "published" && r.note.trim());
+            }
+          } else check(p.receipt === null);
+        }
+        for (let m of s.metrics) {
+          validateMetric(m, s);
+          check(!metricKeys.has(m.id + m.date));
+          metricKeys.add(m.id + m.date);
+        }
+      }
+      async function restore(data, sample = false) {
+        check(
+          !S.posts.some((p) => ["scheduled", "pending"].includes(p.state)),
+          "Zuerst offene Übergaben beim Dienst klären.",
+        );
+        if (!sample) {
+          await validateBackup(data);
+          for (let p of data.posts) {
+            if (["pending", "scheduled", "held"].includes(p.state)) {
+              p.state = "held";
+              p.ticket = "";
+              log(p, "Importierte Übergabe · Status beim Dienst klären");
+              continue;
+            }
+            if (p.state !== "published") {
+              p.approved = 0;
+              p.state = "draft";
+              p.ticket = "";
+            }
+            log(
+              p,
+              p.state === "published"
+                ? "Importierter Nachweis · nicht erneut verifiziert"
+                : "Wiederhergestellt · neue Freigabe erforderlich",
+            );
+          }
+        }
+        if (
+          !confirm(
+            `${data.posts.length} Beiträge und ${data.ideas.length} Ideen übernehmen? Der aktuelle Plan wird ersetzt.`,
+          )
+        )
+          return;
+        await save((s) => Object.assign(s, data), editingRev);
+        auth = pendingAuth = null;
+        controller?.abort();
+        controller = null;
+        modal.close();
+        tab = "queue";
+        reset();
+      }
+      function zone() {
+        show(
+          "Zeitzone",
+          `<p>Bestehende Termine behalten ihren Zeitpunkt. Die angezeigte Ortszeit und die täglichen Planungsslots folgen der neuen Zeitzone.</p>${field("zone", "IANA-Zeitzone", S.zone, "text", 'list="zones"')}<datalist id="zones">${(Intl.supportedValuesOf?.("timeZone") || ["Europe/Berlin", "UTC"]).map((s) => opt(s, s, "")).join("")}</datalist>${btn("setZone", "Zeitzone übernehmen", "", "primary")}`,
+        );
+      }
+      function reset() {
+        filter = state = search = "";
+        report = { from: "", to: "", campaign: "", id: "" };
+        render();
+      }
+
+      async function action(a, id) {
+        let p = post(id),
+          idea = S.ideas.find((x) => x.id === id);
+        if (
+          modal.open &&
+          editingRev !== rev &&
+          ![
+            "close",
+            "cancelEdit",
+            "preview",
+            "editor",
+            "suggest",
+            "remove",
+            "copyText",
+            "store",
+          ].includes(a)
+        )
+          throw Error(
+            "Stand geändert. Fenster schließen und aktuellen Stand öffnen.",
+          );
+        switch (a) {
+          case "close":
+            modal.close();
+            form = null;
+            pendingAuth = null;
+            inbound = null;
+            await draftChain;
+            await drafts();
+            break;
+          case "nav":
+            show("Menü", nav());
+            break;
+          case "sample":
+            modal.close();
+            auth = pendingAuth = null;
+            controller?.abort();
+            controller = null;
+            mode = mode === "studio" ? "sample" : "studio";
+            tab = "queue";
+            report = { from: "", to: "", campaign: "", id: "" };
+            await load();
+            break;
+          case "resetSample":
+            editingRev = rev;
+            await restore(example(), true);
+            break;
+          case "tab":
+            modal.close();
+            tab = id;
+            state = search = "";
+            if (tab === "cal") cursor = today;
+            render();
+            scrollTo(0, 0);
+            break;
+          case "filter":
+            modal.close();
+            filter = id;
+            state = search = "";
+            if (!["cal", "chart"].includes(tab)) tab = "queue";
+            render();
+            break;
+          case "due":
+            filter = search = "";
+            state = "due";
+            render();
+            break;
+          case "reset":
+            reset();
+            break;
+          case "prev":
+          case "next": {
+            let n = a === "next" ? 1 : -1;
+            cursor =
+              view === "week"
+                ? add(cursor, n * 7)
+                : new Date(
+                    Date.UTC(
+                      +cursor.slice(0, 4),
+                      +cursor.slice(5, 7) - 1 + n,
+                      1,
+                    ),
+                  )
+                    .toISOString()
+                    .slice(0, 10);
+            content();
+            break;
+          }
+          case "today":
+            cursor = today;
+            content();
+            break;
+          case "view":
+            view = id;
+            content();
+            break;
+          case "day":
+            show(
+              dateName(id),
+              `<p>${esc(S.zone)}</p>${selected()
+                .filter((p) => p.at && day(p.at) === id)
+                .map(item)
+                .join("")}${btn("new", "Hier planen", id, "primary", "plus")}`,
+            );
+            break;
+          case "move":
+            move(id);
+            break;
+          case "slot":
+            $("#date").value = wall(nextSlot(channel(p.c), id));
+            break;
+          case "saveMove": {
+            let at = utc(val("date"));
+            check(!conflict(p.c, at, id), "Dieser Termin ist schon belegt.");
+            await mutate(id, (x) => revise(x, { ...snapshot(x), at }));
+            if (at) cursor = day(at);
+            modal.close();
+            render();
+            break;
+          }
+          case "new":
+            edit("post", {}, id);
+            break;
+          case "convert":
+            edit("post", idea, "", true);
+            break;
+          case "variant":
+            edit("post", p, "", true);
+            break;
+          case "newIdea":
+            edit("idea");
+            break;
+          case "deleteIdea":
+            if (confirm("Idee löschen? Erstellte Beiträge bleiben erhalten."))
+              await save((s) => {
+                s.ideas = s.ideas.filter((i) => i.id !== id);
+              });
+            break;
+          case "idea":
+            edit("idea", idea);
+            break;
+          case "edit":
+            edit("post", p);
+            break;
+          case "recover": {
+            let saved = recoveries.find((f) => f.key === id);
+            check(
+              saved &&
+                saved.variants.filter((v) => v.on).every((v) => channel(v.id)),
+              "Kanal dieses Zwischenstands fehlt.",
+            );
+            form = saved;
+            editor();
+            break;
+          }
+          case "discard":
+            if (confirm("Zwischenstand verwerfen?")) {
+              await record(mode + "draft", (all) => {
+                delete all[id];
+                return all;
+              });
+              await drafts();
+            }
+            break;
+          case "cancelEdit":
+            await autosave(true);
+            form = null;
+            modal.close();
+            await drafts();
+            break;
+          case "remove":
+            form.media.splice(+id, 1);
+            drawMedia();
+            autosave();
+            break;
+          case "copyText":
+            for (let v of form.variants)
+              if (v.on) $("#body" + v.id).value = $("#body" + id).value;
+            capture();
+            break;
+          case "suggest":
+            $("#date" + id).value = wall(nextSlot(channel(id), form.id));
+            capture();
+            break;
+          case "store":
+            await storeForm();
+            break;
+          case "preview":
+            show(
+              "Vorschau",
+              formData().map(preview).join("") +
+                btn("editor", "Zurück zum Entwurf"),
+            );
+            break;
+          case "editor":
+            editor();
+            break;
+          case "detail":
+            detail(id);
+            break;
+          case "approve":
+          case "comment":
+          case "submit":
+          case "changes":
+          case "withdraw":
+            await workflow(a, id);
+            break;
+          case "delete":
+            if (confirm("Beitrag einschließlich Tageswerten löschen?")) {
+              await save((s) => {
+                check(!locked(p));
+                s.posts = s.posts.filter((x) => x.id !== id);
+                s.metrics = s.metrics.filter((m) => m.id !== id);
+              }, editingRev);
+              modal.close();
+            }
+            break;
+          case "task":
+            task(p);
+            break;
+          case "taskIdea":
+            task(idea);
+            break;
+          case "package":
+            await makePackage(id);
+            break;
+          case "openReview":
+            upload("takeReview", "Prüfpaket öffnen");
+            break;
+          case "openReply":
+            upload("takeReply", "Antwort prüfen");
+            break;
+          case "takeReview":
+            await takeReview();
+            break;
+          case "answer":
+            await answer(id);
+            break;
+          case "takeReply":
+            await takeReply();
+            break;
+          case "handover":
+            handover(id);
+            break;
+          case "mediaZip":
+          case "share":
+          case "copy":
+          case "ics": {
+            check(
+              approved(p) && (await record(mode)).rev === editingRev,
+              "Geänderte Freigabe. Bitte erneut öffnen.",
+            );
+            if (a === "mediaZip") await mediaZip(p);
+            if (a === "ics") ics(p);
+            if (a === "copy") {
+              try {
+                await navigator.clipboard.writeText(p.text);
+                $("#err").innerText = "Text kopiert.";
+              } catch {
+                show("Text manuell kopieren", area("copyText", "Text", p.text));
+                $("#copyText").select();
+              }
+            }
+            if (a === "share") {
+              let files = mediaFiles(p);
+              check(
+                !files.length || navigator.canShare?.({ files }),
+                "Bilder können hier nur als Paket übergeben werden.",
+              );
+              await navigator.share({
+                text: p.text,
+                ...(files.length ? { files } : {}),
+              });
+            }
+            break;
+          }
+          case "manual":
+            manual(id);
+            break;
+          case "confirmManual": {
+            let note = val("reference");
+            check(note.length >= 3, "Beleg ergänzen.");
+            await mutate(id, (x) => {
+              check(x.approved === x.v && (!x.at || x.at <= iso()));
+              x.state = "published";
+              x.receipt = { host: "", account: "", id: "", time: iso(), note };
+              log(x, "Manuell bestätigt · " + note);
+            });
+            detail(id);
+            break;
+          }
+          case "connect":
+            connect(id);
+            break;
+          case "register":
+            await register(id);
+            break;
+          case "login":
+            await login(id);
+            break;
+          case "disconnect":
+            auth = pendingAuth = null;
+            render();
+            break;
+          case "transmit":
+            await transmit(id);
+            break;
+          case "retry":
+            retry(id);
+            break;
+          case "release":
+            if (
+              confirm(
+                "Ich habe beim Dienst geprüft, dass weder ein Termin noch eine Veröffentlichung existiert. Zurück zum Entwurf?",
+              )
+            ) {
+              await mutate(id, (x) => {
+                check(["pending", "held"].includes(x.state));
+                x.state = "draft";
+                x.approved = 0;
+                x.receipt = null;
+                log(x, "Manuell überprüft · keine Übergabe");
+              });
+              detail(id);
+            }
+            break;
+          case "cancelServer":
+            await cancelServer(id);
+            break;
+          case "metric":
+            metric(id);
+            break;
+          case "saveMetric":
+            await metrics([
+              {
+                id: val("metricPost"),
+                date: val("metricDate"),
+                ...Object.fromEntries(
+                  keys.map((k) => [k, val(k) === "" ? null : Number(val(k))]),
+                ),
+              },
+            ]);
+            break;
+          case "delMetric":
+            if (confirm("Tageswert löschen?")) {
+              await save((s) => {
+                s.metrics = s.metrics.filter((m) => m.id + "_" + m.date !== id);
+              }, editingRev);
+              modal.close();
+            }
+            break;
+          case "csv":
+            csv();
+            break;
+          case "csvIn":
+            upload("takeCSV", "CSV importieren", ".csv");
+            break;
+          case "takeCSV":
+            await takeCSV();
+            break;
+          case "print":
+            print();
+            break;
+          case "channel":
+            channelEdit(id);
+            break;
+          case "saveChannel":
+            await saveChannel(id);
+            break;
+          case "deleteChannel":
+            check(
+              S.channels.length > 1 && !S.posts.some((x) => x.c === id),
+              "Mindestens einen Kanal behalten. Belegte Kanäle können nicht entfernt werden.",
+            );
+            if (confirm("Kanal entfernen?")) {
+              await save((s) => {
+                s.channels = s.channels.filter((c) => c.id !== id);
+              }, editingRev);
+              modal.close();
+              reset();
+            }
+            break;
+          case "zone":
+            zone();
+            break;
+          case "setZone": {
+            let z = val("zone");
+            check(z, "Zeitzone fehlt.");
+            wall(Date.now(), z);
+            await save((s) => (s.zone = z), editingRev);
+            modal.close();
+            break;
+          }
+          case "backup":
+            json("redaktionstakt-" + today, {
+              format: "redaktionstakt/backup-1",
+              mode,
+              data: S,
+            });
+            break;
+          case "import":
+            upload("takeBackup", "Sicherung einlesen");
+            break;
+          case "takeBackup": {
+            let x = await readFile();
+            shape(x, "format mode data");
+            check(
+              x.format === "redaktionstakt/backup-1" && x.mode === mode,
+              "Format oder Bereich passt nicht.",
+            );
+            await restore(x.data);
+            break;
+          }
+          case "restore": {
+            let old = await record(mode);
+            show(
+              "Vorige Stände",
+              old.back
+                .map(
+                  (x, i) =>
+                    `<p>${btn("use", stamp(x.at) + " · " + x.data.posts.length + " Beiträge", i)}</p>`,
+                )
+                .join("") || "Noch keine Sicherung.",
+            );
+            break;
+          }
+          case "use": {
+            let old = await record(mode);
+            check(old.rev === editingRev);
+            await restore(old.back[+id].data);
+            break;
+          }
+          case "agent":
+            agent();
+            break;
+        }
+      }
+      document.addEventListener("click", async (e) => {
+        let b = e.target.closest("button[data-a]");
+        if (!b || busy) return;
+        busy = true;
+        document.body.setAttribute("aria-busy", "true");
+        try {
+          if ($("#err")) $("#err").textContent = "";
+          let run = () => action(b.dataset.a, b.dataset.id || "");
+          if (
+            navigator.locks &&
+            ["transmit", "release", "confirmManual", "cancelServer"].includes(
+              b.dataset.a,
+            )
+          ) {
+            await navigator.locks.request(
+              prefix + "transfer-" + b.dataset.id,
+              { ifAvailable: true },
+              (lock) => {
+                check(lock, "Die Übergabe läuft bereits in einem anderen Tab.");
+                return run();
+              },
+            );
+          } else await run();
+        } catch (e) {
+          fail(e);
+        } finally {
+          busy = false;
+          document.body.removeAttribute("aria-busy");
+        }
+      });
+      modal.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        if (!busy) action("close", "").catch(fail);
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "search") {
+          search = e.target.value;
+          content();
+        }
+        if (
+          e.target.closest("#editor") &&
+          e.target.type !== "file" &&
+          e.target.type !== "checkbox"
+        )
+          capture();
+      });
+      document.addEventListener("change", async (e) => {
+        let t = e.target;
+        try {
+          if (t.id === "channels") {
+            filter = t.value;
+            render();
+          }
+          if (t.id === "status") {
+            state = t.value;
+            content();
+          }
+          if (t.id === "theme") {
+            tone = t.value;
+            paint();
+            await record("theme", () => tone);
+          }
+          if (t.id === "version") compare($("#compare").dataset.id);
+          if (["from", "to", "campaignFilter", "postFilter"].includes(t.id)) {
+            report = {
+              from: val("from"),
+              to: val("to"),
+              campaign: val("campaignFilter"),
+              id: val("postFilter"),
+            };
+            content();
+          }
+          if (t.classList.contains("choose")) {
+            let v = form.variants.find((x) => x.id === t.dataset.c);
+            v.on = t.checked;
+            $("#part" + v.id).hidden = !v.on;
+            capture();
+          }
+          if (t.id === "images") {
+            busy = true;
+            try {
+              check(
+                form.media.length + t.files.length <= 4,
+                "Höchstens vier Bilder.",
+              );
+              let images = await Promise.all([...t.files].map(toData));
+              for (let m of images) await imageCheck(m);
+              form.media.push(...images);
+              drawMedia();
+              capture();
+            } finally {
+              t.value = "";
+              busy = false;
+            }
+          }
+        } catch (error) {
+          fail(error);
+        }
+      });
+      async function start() {
+        check(
+          typeof structuredClone === "function" &&
+            crypto?.randomUUID &&
+            crypto?.subtle &&
+            window.HTMLDialogElement,
+          "Bitte einen aktuellen Browser mit lokalem Datei- oder HTTPS-Zugriff verwenden.",
+        );
+        await storage();
+        tone = (await record("theme")) || "auto";
+        paint();
+        await load();
+        setInterval(() => sync().catch(fail), 2400);
+        window.addEventListener("focus", () => sync().catch(fail));
+        setInterval(() => {
+          if (
+            !modal.open &&
+            !busy &&
+            tab === "queue" &&
+            !document.activeElement.closest("#content button")
+          ) {
+            today = day(Date.now());
+            content();
+          }
+        }, 30000);
+      }
+      start().catch((e) => {
+        page.textContent = "Start fehlgeschlagen. " + e.message;
+      });
+    </script>
+  </body>
+</html>
